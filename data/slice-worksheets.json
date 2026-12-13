@@ -1,0 +1,599 @@
+{
+ "source": "Jayden Portfolio Builder dashboard, project slice worksheets, read December 13, 2026",
+ "worksheets": [
+  {
+   "id": "slice-01",
+   "order": 1,
+   "part": "Thumbnails",
+   "what": "20 quick character ideas",
+   "when": "Feb 2027",
+   "stage": "1. Find the character",
+   "goal": "Fill a page with 20 tiny character ideas, then pick your favourite three.",
+   "why": "Lots of fast ideas beat one slow one. Reviewers want to see you explore before you choose.",
+   "time": "2 to 3 short sessions, about 1.5 hours in total",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "text",
+     "min": 5,
+     "title": "Warm-up words",
+     "prompt": "Write 5 to 10 words for the kind of character you want: a creature or a person, a mood, where they live. The Wendigo idea from Portfolio Day is one option."
+    },
+    {
+     "id": "s2",
+     "kind": "photo",
+     "min": 30,
+     "title": "First 10 thumbnails",
+     "prompt": "Draw 10 thumbnails about the size of a sticky note, 1 to 3 minutes each. Fill each shape in solid black first so you judge the silhouette, not the details. Photograph the page."
+    },
+    {
+     "id": "s3",
+     "kind": "photo",
+     "min": 30,
+     "title": "Next 10: push further",
+     "prompt": "Draw 10 more. Change one big thing each time: tall or short, round or spiky, big head or tiny head, a costume or a prop. Photograph the page."
+    },
+    {
+     "id": "s4",
+     "kind": "text",
+     "min": 10,
+     "title": "Pick your top three",
+     "prompt": "Circle the 3 strongest. For each one, write one line on why it stands out."
+    },
+    {
+     "id": "s5",
+     "kind": "text",
+     "min": 5,
+     "title": "Ask someone",
+     "prompt": "Show the three to a friend or family member. Which one would they most like to see move? Write their pick and what they said."
+    }
+   ],
+   "done": [
+    "20 thumbnails drawn",
+    "Each one reads as a clear shape in solid black",
+    "Top 3 circled, with a reason for each",
+    "Photos of both pages added"
+   ],
+   "tips": [
+    "Use a marker or thick brush so you can't fuss over detail.",
+    "Bad thumbnails are useful: they show what doesn't work.",
+    "Set the focus timer for 25 minutes and see how many you can do."
+   ]
+  },
+  {
+   "id": "slice-02",
+   "order": 2,
+   "part": "Character design",
+   "what": "One chosen character, cleaned up",
+   "when": "Mar 2027",
+   "stage": "1. Find the character",
+   "goal": "Turn your strongest thumbnail into one clean, finished character drawing.",
+   "why": "Everything else is built on this drawing: the expressions, the turnaround, the colour and the animation.",
+   "time": "3 to 4 sessions, about 4 hours",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "text",
+     "min": 10,
+     "title": "Choose and explain",
+     "prompt": "Which thumbnail are you developing? Write two sentences on who this character is and what makes them different."
+    },
+    {
+     "id": "s2",
+     "kind": "photo",
+     "min": 40,
+     "title": "Shape study",
+     "prompt": "Redraw the character large using simple shapes only: circles, squares, triangles. Try 3 versions with different proportions. Photograph them."
+    },
+    {
+     "id": "s3",
+     "kind": "text",
+     "min": 10,
+     "title": "References",
+     "prompt": "List 2 to 4 references you'll look at (animals, clothes, people, artists) and what you want from each. You'll credit them later in the piece's Final section, under Reference credit, once you add it in Pieces."
+    },
+    {
+     "id": "s4",
+     "kind": "photo",
+     "min": 60,
+     "title": "Rough design",
+     "prompt": "Draw the full character in a clear standing pose. Add the details that tell their story: clothes, marks, a prop. Photograph it."
+    },
+    {
+     "id": "s5",
+     "kind": "photo",
+     "min": 60,
+     "title": "Clean version",
+     "prompt": "Make a clean line drawing on a fresh page or layer. Keep lines confident and the silhouette clear. Photograph or export it."
+    },
+    {
+     "id": "s6",
+     "kind": "text",
+     "min": 5,
+     "title": "Silhouette check",
+     "prompt": "Fill the character in black, or imagine it. Can you still tell who it is? Write what you changed to make it read better."
+    }
+   ],
+   "done": [
+    "One clean, full-body drawing",
+    "The silhouette reads clearly in solid black",
+    "References listed",
+    "Photos of the shape study, rough and clean versions"
+   ],
+   "tips": [
+    "Exaggerate: push big shapes bigger and small shapes smaller.",
+    "Keep details few and readable; in animation they get drawn in every frame.",
+    "Flip the drawing horizontally to spot mistakes."
+   ]
+  },
+  {
+   "id": "slice-03",
+   "order": 3,
+   "part": "Expression sheet",
+   "what": "Six faces",
+   "when": "Mar 2027",
+   "stage": "1. Find the character",
+   "goal": "Draw your character's face six ways so they stay recognisable in every mood.",
+   "why": "It shows you can keep a character on model, a key animation skill.",
+   "time": "2 sessions, about 2 hours",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "text",
+     "min": 5,
+     "title": "Pick six emotions",
+     "prompt": "Choose six that fit your character. Start with happy, angry, sad, scared and surprised, plus one that's just theirs (sneaky, bored, proud). List them."
+    },
+    {
+     "id": "s2",
+     "kind": "do",
+     "min": 10,
+     "title": "Mirror warm-up",
+     "prompt": "Make each face in a mirror or take selfies. Notice what the eyebrows, eyes and mouth do."
+    },
+    {
+     "id": "s3",
+     "kind": "photo",
+     "min": 60,
+     "title": "Six faces",
+     "prompt": "Draw the six heads the same size, in a grid of 2 by 3. Change the eyebrows, eyes and mouth first, then the head tilt. Photograph the sheet."
+    },
+    {
+     "id": "s4",
+     "kind": "text",
+     "min": 10,
+     "title": "On-model check",
+     "prompt": "Put the sheet next to your character design. Does every face still look like the same character? Write what you fixed."
+    }
+   ],
+   "done": [
+    "Six faces the same size on one sheet",
+    "Each emotion is clear without a label",
+    "Every face matches the character design",
+    "Photo added"
+   ],
+   "tips": [
+    "The eyebrows do most of the acting.",
+    "Push each expression further than feels natural.",
+    "Write the emotion small under each head."
+   ]
+  },
+  {
+   "id": "slice-04",
+   "order": 4,
+   "part": "Turnaround",
+   "what": "Front, side, three-quarter, back",
+   "when": "Mar 2027",
+   "stage": "1. Find the character",
+   "goal": "Draw your character from the front, three-quarter, side and back, all lined up.",
+   "why": "Animators use a turnaround as their reference, and schools look for it as proof you understand form.",
+   "time": "2 to 3 sessions, about 3 hours",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "do",
+     "min": 10,
+     "title": "Set guide lines",
+     "prompt": "Draw light horizontal lines across the page for the top of the head, eyes, shoulders, waist, knees and feet. Every view sits on the same lines."
+    },
+    {
+     "id": "s2",
+     "kind": "photo",
+     "min": 40,
+     "title": "Front and side",
+     "prompt": "Draw the front view, then the side view, using the guide lines to keep the heights matching."
+    },
+    {
+     "id": "s3",
+     "kind": "photo",
+     "min": 40,
+     "title": "Three-quarter and back",
+     "prompt": "Draw the three-quarter view, then the back view. Check the hair, clothes and props from each angle."
+    },
+    {
+     "id": "s4",
+     "kind": "text",
+     "min": 10,
+     "title": "Line-up check",
+     "prompt": "Do the eyes, shoulders and feet line up across all four views? Write anything that didn't match and how you fixed it."
+    },
+    {
+     "id": "s5",
+     "kind": "photo",
+     "min": 30,
+     "title": "Clean sheet",
+     "prompt": "Clean up all four views on one sheet and photograph or export it."
+    }
+   ],
+   "done": [
+    "Four views on one sheet",
+    "All views sit on the same guide lines",
+    "Details match from every angle",
+    "Photo added"
+   ],
+   "tips": [
+    "Keep the pose neutral: standing, arms slightly away from the body.",
+    "Carry the front view's guide lines straight across to the other views.",
+    "Simple shapes first, details last."
+   ]
+  },
+  {
+   "id": "slice-05",
+   "order": 5,
+   "part": "Bio",
+   "what": "About five lines",
+   "when": "Mar 2027",
+   "stage": "1. Find the character",
+   "goal": "Write about five lines that tell us who your character is.",
+   "why": "A clear bio gives your animation a story and helps reviewers understand your choices.",
+   "time": "1 session, about 30 minutes",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "text",
+     "min": 5,
+     "title": "Name and basics",
+     "prompt": "Name, age (or how old they seem), and where they live."
+    },
+    {
+     "id": "s2",
+     "kind": "text",
+     "min": 5,
+     "title": "What they want",
+     "prompt": "What does your character want more than anything?"
+    },
+    {
+     "id": "s3",
+     "kind": "text",
+     "min": 5,
+     "title": "What's in the way",
+     "prompt": "What are they afraid of, or what stops them getting what they want?"
+    },
+    {
+     "id": "s4",
+     "kind": "text",
+     "min": 5,
+     "title": "One quirk",
+     "prompt": "One habit or detail that makes them memorable."
+    },
+    {
+     "id": "s5",
+     "kind": "text",
+     "min": 10,
+     "title": "Your five lines",
+     "prompt": "Put it together in about five short lines. Read it out loud and cut anything extra."
+    }
+   ],
+   "done": [
+    "About five lines",
+    "Says what the character wants and what stands in the way",
+    "Includes one memorable quirk"
+   ],
+   "tips": [
+    "Write it like the blurb on the back of a book.",
+    "The 'want' is what your 10-second scene will be about."
+   ]
+  },
+  {
+   "id": "slice-06",
+   "order": 6,
+   "part": "Colour",
+   "what": "Three palette tests, one final",
+   "when": "Apr 2027",
+   "stage": "2. Make it look finished",
+   "goal": "Try three colour schemes on your character, then pick one final palette.",
+   "why": "Colour was one of the main notes from Portfolio Day: reviewers want to see more of it.",
+   "time": "2 to 3 sessions, about 3 hours",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "text",
+     "min": 10,
+     "title": "Mood words",
+     "prompt": "What should people feel when they see your character? Write 3 words, such as warm, eerie or playful."
+    },
+    {
+     "id": "s2",
+     "kind": "photo",
+     "min": 30,
+     "title": "Values first",
+     "prompt": "Fill the character in greys only: light, middle and dark. Make sure the face and silhouette stand out. Photograph it."
+    },
+    {
+     "id": "s3",
+     "kind": "photo",
+     "min": 60,
+     "title": "Three palettes",
+     "prompt": "Colour three small copies with three different schemes, 3 to 5 main colours each. Photograph or export them side by side."
+    },
+    {
+     "id": "s4",
+     "kind": "text",
+     "min": 10,
+     "title": "Choose",
+     "prompt": "Which palette fits your mood words best, and why? Ask one person which they prefer and note it."
+    },
+    {
+     "id": "s5",
+     "kind": "photo",
+     "min": 45,
+     "title": "Final colour",
+     "prompt": "Colour the clean character design with the chosen palette. Put the palette swatches beside it."
+    }
+   ],
+   "done": [
+    "A greyscale value version",
+    "Three palette tests side by side",
+    "A final coloured design with swatches",
+    "The reason for the choice written down"
+   ],
+   "tips": [
+    "If colours look muddy, check the values in greyscale.",
+    "Use one strong accent colour to pull the eye to the face.",
+    "Look at real objects, film stills or nature photos for palette ideas."
+   ]
+  },
+  {
+   "id": "slice-07",
+   "order": 7,
+   "part": "Storyboard",
+   "what": "6 to 12 panels",
+   "when": "May 2027",
+   "stage": "3. Plan the scene",
+   "goal": "Plan the 10-second scene in 6 to 12 simple panels.",
+   "why": "A storyboard saves hours of animation, and it shows schools you plan before you animate.",
+   "time": "2 to 3 sessions, about 3 hours",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "text",
+     "min": 10,
+     "title": "The scene in three sentences",
+     "prompt": "Who is in the scene, where are they, and what changes from start to end? Keep it to one simple moment."
+    },
+    {
+     "id": "s2",
+     "kind": "text",
+     "min": 10,
+     "title": "Beat list",
+     "prompt": "Break the 10 seconds into beats: start (2 to 3 seconds), change (4 to 5 seconds), ending (2 to 3 seconds). One line each."
+    },
+    {
+     "id": "s3",
+     "kind": "photo",
+     "min": 45,
+     "title": "Thumbnail boards",
+     "prompt": "Draw tiny rough panels for each beat. Try two different camera ideas for the key moment."
+    },
+    {
+     "id": "s4",
+     "kind": "photo",
+     "min": 60,
+     "title": "Clean boards",
+     "prompt": "Draw 6 to 12 clear panels in boxes. Add arrows for movement and a short note under each panel."
+    },
+    {
+     "id": "s5",
+     "kind": "text",
+     "min": 10,
+     "title": "Timing",
+     "prompt": "Write how many seconds each panel lasts. Does it add up to about 10?"
+    }
+   ],
+   "done": [
+    "Scene written in three sentences",
+    "6 to 12 panels with arrows and notes",
+    "Panel timing adds up to about 10 seconds",
+    "Photos added"
+   ],
+   "tips": [
+    "One idea only: 10 seconds goes fast.",
+    "Act the scene out and time it with a phone stopwatch.",
+    "Stick figures are fine in the rough boards."
+   ]
+  },
+  {
+   "id": "slice-08",
+   "order": 8,
+   "part": "Background",
+   "what": "The scene's setting",
+   "when": "May 2027",
+   "stage": "3. Plan the scene",
+   "goal": "Draw the setting for your scene in the final colours.",
+   "why": "Backgrounds show perspective and environment skills, and make the scene feel real.",
+   "time": "3 sessions, about 4 hours",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "text",
+     "min": 10,
+     "title": "Place and mood",
+     "prompt": "Where does the scene happen, and at what time of day? List the 3 to 5 things that must be in it."
+    },
+    {
+     "id": "s2",
+     "kind": "photo",
+     "min": 30,
+     "title": "Reference",
+     "prompt": "Take 3 to 5 photos, or make quick sketches, of a real place like it. Add them here."
+    },
+    {
+     "id": "s3",
+     "kind": "photo",
+     "min": 40,
+     "title": "Perspective layout",
+     "prompt": "Draw the layout from the camera angle of your key storyboard panel. Mark the horizon line and vanishing point."
+    },
+    {
+     "id": "s4",
+     "kind": "photo",
+     "min": 60,
+     "title": "Value and colour",
+     "prompt": "Block in light and shadow, then colour it with your palette. Leave clear space where the character moves."
+    },
+    {
+     "id": "s5",
+     "kind": "text",
+     "min": 5,
+     "title": "Character check",
+     "prompt": "Place your character on top (trace it or use a layer). Do they stand out against the background? Write any changes."
+    }
+   ],
+   "done": [
+    "Matches the storyboard's camera angle",
+    "Horizon and perspective are consistent",
+    "Coloured with the scene palette",
+    "The character stands out against it"
+   ],
+   "tips": [
+    "Keep the background slightly less detailed and less saturated than the character.",
+    "Draw from life first, then simplify.",
+    "Keep layers separate if you work digitally."
+   ]
+  },
+  {
+   "id": "slice-09",
+   "order": 9,
+   "part": "Animation",
+   "what": "About 10 seconds, rough to clean, with sound",
+   "when": "Jul to Aug 2027",
+   "stage": "4. Animate and show it",
+   "goal": "Animate about 10 seconds: rough first, then clean-up, colour and sound.",
+   "why": "This is the centrepiece of the slice and the strongest proof of animation skill.",
+   "time": "Many sessions, about 20 to 30 hours",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "text",
+     "min": 15,
+     "title": "Software and setup",
+     "prompt": "Which software are you using? Set the frame rate (12 or 24 frames a second) and the canvas size, and write them here."
+    },
+    {
+     "id": "s2",
+     "kind": "photo",
+     "min": 120,
+     "title": "Key poses",
+     "prompt": "Draw the main poses from your storyboard first: the start, the most extreme moments and the end. Add a frame or two here."
+    },
+    {
+     "id": "s3",
+     "kind": "photo",
+     "min": 240,
+     "title": "Rough in-betweens",
+     "prompt": "Add the frames between the keys, in rough. Play it back often. Add a few frames here."
+    },
+    {
+     "id": "s4",
+     "kind": "text",
+     "min": 10,
+     "title": "Rough review",
+     "prompt": "Watch it with someone. What reads clearly, and what feels too fast or too slow? Write the fixes."
+    },
+    {
+     "id": "s5",
+     "kind": "photo",
+     "min": 300,
+     "title": "Clean-up and colour",
+     "prompt": "Clean the lines frame by frame, then add colour. Add a few finished frames here."
+    },
+    {
+     "id": "s6",
+     "kind": "text",
+     "min": 30,
+     "title": "Sound",
+     "prompt": "Add music or sound effects, ideally your own. Write what you used and credit anything you didn't make."
+    },
+    {
+     "id": "s7",
+     "kind": "do",
+     "min": 30,
+     "title": "Export and save",
+     "prompt": "Export the final video. Keep every stage file (keys, roughs, clean-up) for the breakdown."
+    }
+   ],
+   "done": [
+    "About 10 seconds long",
+    "Rough version reviewed and fixed",
+    "Clean, coloured final with sound",
+    "Final video exported and stage files saved"
+   ],
+   "tips": [
+    "Animate on twos (12 drawings a second) to halve the work.",
+    "Get the timing right in rough before cleaning anything.",
+    "45-minute focus sessions add up fast."
+   ]
+  },
+  {
+   "id": "slice-10",
+   "order": 10,
+   "part": "Breakdown",
+   "what": "One page or short video showing every stage",
+   "when": "Sep 2027",
+   "stage": "4. Animate and show it",
+   "goal": "Show every stage of the slice on one page or in a short video.",
+   "why": "Reviewers asked to see process. The breakdown tells the whole story at a glance.",
+   "time": "2 sessions, about 3 hours",
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "do",
+     "min": 15,
+     "title": "Gather the stages",
+     "prompt": "Collect one image from each part: thumbnails, design, expressions, turnaround, bio, colour, storyboard, background and animation frames."
+    },
+    {
+     "id": "s2",
+     "kind": "text",
+     "min": 10,
+     "title": "Choose the format",
+     "prompt": "One page (an image) or a 30 to 60 second video? Write which and why."
+    },
+    {
+     "id": "s3",
+     "kind": "photo",
+     "min": 90,
+     "title": "Lay it out",
+     "prompt": "Arrange the stages in order, left to right or top to bottom, with short labels. Export it and add it here."
+    },
+    {
+     "id": "s4",
+     "kind": "text",
+     "min": 10,
+     "title": "Caption",
+     "prompt": "Write two or three sentences on what you learned making the slice. This can go in your artist statement."
+    }
+   ],
+   "done": [
+    "Every stage shown in order",
+    "A short label on each stage",
+    "Exported as a page or a short video",
+    "Caption written"
+   ],
+   "tips": [
+    "Use a plain background and even spacing between images.",
+    "Show a rough and a final side by side where it helps tell the story."
+   ]
+  }
+ ]
+}

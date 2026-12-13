@@ -16,7 +16,7 @@ const sw = readFileSync(join(root, 'sw.js'), 'utf8');
 const shell = [...sw.matchAll(/'\.\/([^']*)'/g)].map((x) => x[1]).filter(Boolean);
 for (const f of shell) ok(existsSync(join(root, f)), `offline file exists: ${f}`);
 const html = readFileSync(join(root, 'index.html'), 'utf8');
-for (const ref of ['manifest.webmanifest', 'app.css', 'app.js', 'features.js']) ok(html.includes(ref) && shell.includes(ref), `index.html uses ${ref} and it is cached for offline`);
+for (const ref of ['manifest.webmanifest', 'app.css', 'app.js', 'features.js', 'slice.js']) ok(html.includes(ref) && shell.includes(ref), `index.html uses ${ref} and it is cached for offline`);
 ok(!/href="\/|src="\//.test(html), 'no root-absolute paths in index.html');
 ok(/VERSION = 'pb-v\d+\.\d+\.\d+'/.test(sw), 'service worker has a version number');
 
@@ -33,5 +33,9 @@ const fbs = JSON.parse(readFileSync(join(root, 'data/feedback-seed.json'), 'utf8
 ok(fbs.feedback.length === 3 && fbs.points.length === 23 && fbs.summary.length === 29, 'Portfolio Day feedback: 3 reviews, 23 comments, 29 summary points');
 ok(fbs.points.every((p) => fbs.feedback.some((f) => f.id === p.feedback)), 'every comment belongs to a review');
 ok(fbs.summary.every((x) => x.sources.every((id) => fbs.feedback.some((f) => f.id === id))), 'every summary point names a real review');
+const ws = JSON.parse(readFileSync(join(root, 'data/slice-worksheets.json'), 'utf8')).worksheets;
+ok(ws.length === 10 && ws.every((w, i) => w.order === i + 1), 'slice has 10 worksheets in order');
+ok(ws.every((w) => w.steps.length && w.done.length && w.tips.length), 'every worksheet has steps, a done list and tips');
+ok(!JSON.stringify(ws).includes('Catalogue') && !JSON.stringify(ws).includes('Slice tab'), 'worksheets use the app\'s own screen names');
 console.log(fail ? `\n${fail} check(s) failed` : '\nAll checks passed');
 process.exit(fail ? 1 : 0);

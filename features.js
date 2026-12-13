@@ -577,6 +577,7 @@ function renderSettings() {
 });
 
 (window.PB_RENDER = window.PB_RENDER || []).push(renderPieces, renderFeedback, renderSchools, renderSettings);
+window.PBP = {thumbs, photoPicker, savePhotos, photoDel};
 window.PBX = {readiness, pieceDone, weekStats, streak, finishTimer, startTimer, makeBackup, readBackup, applyBackup, photoKeys, SCHOOLS};
 // One-time load of the set-up Portfolio Day feedback (Thomas's yes, December 13, 2026).
 async function seedFeedback() {
