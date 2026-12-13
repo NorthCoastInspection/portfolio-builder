@@ -411,6 +411,8 @@ function renderFeedback() {
     if (!items.length) c.append(el('p', {class: 'muted', text: 'Nothing here yet.'}));
     items.forEach((s) => {
       const row = el('div', {class: 'point' + (s.done && tickWord === 'Done' ? ' done' : '')}, el('p', {class: 'point-text', text: s.text}));
+      const srcs = (s.sources || []).map((id) => D().feedback.find((f) => f.id === id)).filter(Boolean).map((f) => String(f.school || f.source).split(/[,(]/)[0].trim());
+      if (srcs.length) row.append(el('p', {class: 'muted small', text: 'From: ' + srcs.join(', ')}));
       if (tickWord) { const cb = el('input', {type: 'checkbox'}); cb.checked = !!s.done; cb.addEventListener('change', () => { s.done = cb.checked; s.done_at = cb.checked ? nowIso() : ''; save(); render(); }); row.append(el('label', {class: 'check'}, cb, tickWord + (s.done && s.done_at && g === 'practice' ? ' (' + fmtDate(s.done_at) + ')' : ''))); }
       const rm = el('button', {type: 'button', class: 'link small'}, 'Remove'); const sure = el('button', {type: 'button', class: 'link small danger', hidden: true}, 'Remove for good');
       rm.onclick = () => { rm.hidden = true; sure.hidden = false; }; sure.onclick = () => { D().summary = D().summary.filter((x) => x.id !== s.id); save(); render(); };
@@ -576,5 +578,19 @@ function renderSettings() {
 
 (window.PB_RENDER = window.PB_RENDER || []).push(renderPieces, renderFeedback, renderSchools, renderSettings);
 window.PBX = {readiness, pieceDone, weekStats, streak, finishTimer, startTimer, makeBackup, readBackup, applyBackup, photoKeys, SCHOOLS};
+// One-time load of the set-up Portfolio Day feedback (Thomas's yes, December 13, 2026).
+async function seedFeedback() {
+  const seeds = D().seeds || (D().seeds = {});
+  if (seeds.feedback) return;
+  try {
+    const j = await fetch('data/feedback-seed.json').then((r) => r.json());
+    const has = (list, id) => list.some((x) => x.id === id);
+    j.feedback.forEach((f) => { if (!has(D().feedback, f.id)) D().feedback.push(f); });
+    j.points.forEach((p) => { if (!has(D().points, p.id)) D().points.push(p); });
+    j.summary.forEach((x) => { if (!has(D().summary, x.id)) D().summary.push(x); });
+    seeds.feedback = nowIso(); save(); render();
+  } catch (e) { /* offline on first run: try again next time */ }
+}
+setTimeout(seedFeedback, 500);
 if (PB.PLAN.steps.length) render();
 })();

@@ -29,5 +29,9 @@ ok(plan.months.length === 14 && plan.months[0].month === '2026-12' && plan.month
 ok(plan.steps.every((s) => s.id === `${s.month}-${String(s.step).padStart(2, '0')}`), 'step ids match the dashboard ids');
 ok(plan.steps.every((s) => s.status === 'Not started'), 'all steps start as Not started');
 ok(sw.includes("cache: 'reload'"), 'new versions skip the browser cache when saving offline files');
+const fbs = JSON.parse(readFileSync(join(root, 'data/feedback-seed.json'), 'utf8'));
+ok(fbs.feedback.length === 3 && fbs.points.length === 23 && fbs.summary.length === 29, 'Portfolio Day feedback: 3 reviews, 23 comments, 29 summary points');
+ok(fbs.points.every((p) => fbs.feedback.some((f) => f.id === p.feedback)), 'every comment belongs to a review');
+ok(fbs.summary.every((x) => x.sources.every((id) => fbs.feedback.some((f) => f.id === id))), 'every summary point names a real review');
 console.log(fail ? `\n${fail} check(s) failed` : '\nAll checks passed');
 process.exit(fail ? 1 : 0);
