@@ -14,4 +14,5 @@ Run `node tests/check.mjs` before each publish.
 
 ## Slices
 
-1. Shell and install (this version, 0.1.0)
+1. Shell and install (0.1.0)
+2. Plan and Today, kept on the phone (0.2.0)

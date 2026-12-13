@@ -19,5 +19,14 @@ const html = readFileSync(join(root, 'index.html'), 'utf8');
 for (const ref of ['manifest.webmanifest', 'app.css', 'app.js']) ok(html.includes(ref) && shell.includes(ref), `index.html uses ${ref} and it is cached for offline`);
 ok(!/href="\/|src="\//.test(html), 'no root-absolute paths in index.html');
 ok(/VERSION = 'pb-v\d+\.\d+\.\d+'/.test(sw), 'service worker has a version number');
+
+const plan = JSON.parse(readFileSync(join(root, 'data/plan-steps.json'), 'utf8'));
+ok(plan.steps.length === 56, `plan has 56 steps (found ${plan.steps.length})`);
+ok(new Set(plan.steps.map((s) => s.id)).size === plan.steps.length, 'plan step ids are unique');
+const months = new Set(plan.months.map((m) => m.month));
+ok(plan.steps.every((s) => months.has(s.month)), 'every step belongs to a listed month');
+ok(plan.months.length === 14 && plan.months[0].month === '2026-12' && plan.months.at(-1).month === '2028-01', 'months run December 2026 to January 2028');
+ok(plan.steps.every((s) => s.id === `${s.month}-${String(s.step).padStart(2, '0')}`), 'step ids match the dashboard ids');
+ok(plan.steps.every((s) => s.status === 'Not started'), 'all steps start as Not started');
 console.log(fail ? `\n${fail} check(s) failed` : '\nAll checks passed');
 process.exit(fail ? 1 : 0);

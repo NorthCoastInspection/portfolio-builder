@@ -23,21 +23,17 @@
     <button type="button" class="btn" id="update-btn">Reload</button>
   </div>
 
+  <p class="banner warn" id="save-error" role="alert" hidden>That wasn't saved. Your phone may be out of space.</p>
+
   <main id="main">
     <section class="screen" data-screen="today">
-      <p class="eyebrow">Today</p>
-      <div class="card">
-        <h2>Your next step shows here</h2>
-        <p>Coming in the next update: this week's step, the focus timer and quick session logging.</p>
-      </div>
+      <p class="eyebrow">Today's quest</p>
+      <div id="today-body" class="stack"></div>
     </section>
 
     <section class="screen" data-screen="plan" hidden>
       <p class="eyebrow">Plan</p>
-      <div class="card">
-        <h2>This month's steps</h2>
-        <p>Coming soon: monthly steps, week picks, drawing days and the Sunday check-in.</p>
-      </div>
+      <div id="plan-body" class="stack"></div>
     </section>
 
     <section class="screen" data-screen="pieces" hidden>
@@ -68,9 +64,9 @@
       <p class="eyebrow">Settings</p>
       <div class="card">
         <h2>About this app</h2>
-        <p>Version <b id="app-version">0.1.0</b></p>
+        <p>Version <b id="app-version">0.2.0</b></p>
         <p id="install-state">—</p>
-        <p class="muted">Backup, restore and sign-in come in later updates.</p>
+        <p class="muted">Your plan ticks and week plans are kept on this phone. Live sharing with parents, backup and restore come in later updates.</p>
       </div>
     </section>
   </main>

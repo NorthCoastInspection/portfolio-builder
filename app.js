@@ -1,5 +1,166 @@
-// Portfolio Builder: slice 1 (installable shell).
+// Portfolio Builder
+// Slice 1: installable shell. Slice 2: Plan and Today, kept on the phone.
 const TITLES = {today: 'Today', plan: 'Plan', pieces: 'Pieces', feedback: 'Feedback', schools: 'Schools', settings: 'Settings'};
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const STORE_KEY = 'pb-data-v1';
+
+// ---------- dates ----------
+const pad = (n) => String(n).padStart(2, '0');
+const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ymd(new Date());
+const thisMonth = () => today().slice(0, 7);
+function weekId(d = new Date()) { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return ymd(x); }
+function weekEndMonth() { const x = new Date(weekId() + 'T12:00:00'); x.setDate(x.getDate() + 6); return ymd(x).slice(0, 7); }
+const todayIdx = () => (new Date().getDay() + 6) % 7;
+const fmtWeek = (id) => new Date(id + 'T12:00:00').toLocaleDateString('en-CA', {month: 'long', day: 'numeric'});
+
+// ---------- data ----------
+let PLAN = {months: [], steps: []};
+let DATA = {steps: {}, weeks: {}, log: []};
+
+function load() { try { const d = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); if (d) DATA = Object.assign({steps: {}, weeks: {}, log: []}, d); } catch (e) {} }
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(DATA)); showSaveError(false); }
+  catch (e) { showSaveError(true); }
+}
+function showSaveError(on) { const e = document.getElementById('save-error'); if (e) e.hidden = !on; }
+
+const monthOf = (s) => (DATA.steps[s.id] && DATA.steps[s.id].month) || s.month;
+const statusOf = (s) => (DATA.steps[s.id] && DATA.steps[s.id].status) || s.status || 'Not started';
+const isDone = (s) => statusOf(s) === 'Done';
+const monthInfo = (m) => PLAN.months.find((x) => x.month === m) || {month: m, label: m, focus: ''};
+const monthLabel = (m) => monthInfo(m).label;
+const stepById = (id) => PLAN.steps.find((s) => s.id === id);
+const sortSteps = (a, b) => monthOf(a).localeCompare(monthOf(b)) || a.month.localeCompare(b.month) || a.step - b.step;
+
+function setStatus(id, status) {
+  const cur = DATA.steps[id] || {};
+  DATA.steps[id] = Object.assign({}, cur, {status, updated_at: new Date().toISOString()});
+  DATA.log.push({at: new Date().toISOString(), kind: 'step', id, status});
+  save(); render();
+}
+function moveStep(id, month) {
+  const cur = DATA.steps[id] || {};
+  DATA.steps[id] = Object.assign({}, cur, {month, updated_at: new Date().toISOString()});
+  save(); render();
+}
+function week() { const id = weekId(); if (!DATA.weeks[id]) DATA.weeks[id] = {picks: [], days: [], need: '', well: '', hard: '', change: ''}; return DATA.weeks[id]; }
+function saveWeek(patch, rerender = true) { Object.assign(week(), patch, {updated_at: new Date().toISOString()}); save(); if (rerender) render(); }
+
+// Open steps: not done, planned for this week's month or earlier (earlier = carried over).
+function openNow() { const end = weekEndMonth(); return PLAN.steps.filter((s) => !isDone(s) && monthOf(s) <= end).sort(sortSteps); }
+function nextStep() {
+  const picks = week().picks.map(stepById).filter((s) => s && !isDone(s));
+  if (picks.length) return {s: picks[0], fromPick: true};
+  const o = openNow();
+  return o.length ? {s: o[0], fromPick: false} : null;
+}
+
+// ---------- DOM helpers ----------
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  kids.flat().forEach((c) => c != null && e.append(c));
+  return e;
+}
+function bar(done, total) { const b = el('div', {class: 'bar', role: 'img', 'aria-label': done + ' of ' + total + ' done'}); const f = el('span'); f.style.width = (total ? 100 * done / total : 0) + '%'; b.append(f); return b; }
+function textBox(value, placeholder, onSave, rows = 2) {
+  const t = el('textarea', {class: 'ans', rows: String(rows), placeholder});
+  t.value = value || '';
+  t.addEventListener('change', () => onSave(t.value));
+  return t;
+}
+
+// ---------- Today ----------
+let undo = null;
+function renderToday() {
+  const box = document.getElementById('today-body');
+  box.replaceChildren();
+  const n = nextStep();
+  if (!n) {
+    box.append(el('div', {class: 'card'}, el('h2', {text: 'All caught up'}), el('p', {text: 'Every step up to this month is done. Draw anything you like, or pick a step from next month in Plan.'})));
+  } else {
+    const m = monthOf(n.s);
+    const kick = (n.fromPick ? 'Your pick for this week' : 'Next step in the plan') + ' · ' + monthLabel(m) + (m < thisMonth() ? ' · carried over' : '');
+    box.append(el('div', {class: 'card quest'},
+      el('p', {class: 'kicker', text: kick}),
+      el('p', {class: 'quest-step', text: n.s.task}),
+      el('div', {class: 'row'}, el('button', {type: 'button', class: 'btn primary', onclick: () => { undo = {id: n.s.id, was: statusOf(n.s), task: n.s.task}; setStatus(n.s.id, 'Done'); }}, 'Done ✓'))
+    ));
+  }
+  if (undo) box.append(el('p', {class: 'undo'}, el('span', {text: 'Done ✓ ' + undo.task + ' '}), el('button', {type: 'button', class: 'btn small', onclick: () => { const u = undo; undo = null; setStatus(u.id, u.was); }}, 'Undo')));
+
+  const all = PLAN.steps.length; const done = PLAN.steps.filter(isDone).length;
+  const cm = PLAN.steps.filter((s) => monthOf(s) === thisMonth()); const cmd = cm.filter(isDone).length;
+  box.append(el('div', {class: 'card'},
+    el('h2', {text: 'Progress'}),
+    el('p', {text: cm.length ? `${monthLabel(thisMonth())}: ${cmd} of ${cm.length} steps done` : 'No steps planned this month.'}), bar(cmd, cm.length),
+    el('p', {class: 'muted', text: `Whole plan: ${done} of ${all} steps done`}), bar(done, all)
+  ));
+
+  const w = week(); const ti = todayIdx();
+  const nx = DAYS.slice(ti + 1).find((d) => w.days.includes(d));
+  box.append(el('p', {class: 'muted center', text: w.days.includes(DAYS[ti]) ? 'Today is one of your drawing days.' : (w.days.length ? (nx ? 'Next drawing day: ' + nx + '.' : 'No more drawing days planned this week.') : 'Pick your drawing days in Plan.')}));
+}
+
+// ---------- Plan ----------
+let planMonth = null;
+function renderPlan() {
+  const box = document.getElementById('plan-body');
+  box.replaceChildren();
+  if (!planMonth) planMonth = PLAN.months.some((m) => m.month === thisMonth()) ? thisMonth() : (PLAN.months[0] || {}).month;
+
+  const w = week();
+  const picked = w.picks.map(stepById).filter(Boolean);
+  const wk = el('div', {class: 'card'}, el('h2', {text: 'This week'}), el('p', {class: 'muted', text: 'Week of ' + fmtWeek(weekId()) + '. Pick 1 to 3 steps and the days you will draw.'}));
+  if (!picked.length) wk.append(el('p', {text: 'No steps picked yet.'}));
+  picked.forEach((s) => wk.append(el('div', {class: 'pick' + (isDone(s) ? ' done' : '')},
+    el('span', {text: s.task}),
+    el('button', {type: 'button', class: 'link', onclick: () => saveWeek({picks: w.picks.filter((x) => x !== s.id)})}, 'Unpick'))));
+  const choices = openNow().filter((s) => !w.picks.includes(s.id)).slice(0, 8);
+  if (choices.length && picked.length < 3) {
+    const sel = el('select', {class: 'select', 'aria-label': 'Pick a step for this week'}, el('option', {value: '', text: 'Pick a step…'}), choices.map((s) => el('option', {value: s.id, text: s.task + (monthOf(s) < thisMonth() ? ' (carried over)' : '')})));
+    sel.addEventListener('change', () => { if (sel.value) saveWeek({picks: w.picks.concat(sel.value)}); });
+    wk.append(sel);
+  } else if (picked.length >= 3) wk.append(el('p', {class: 'muted', text: 'Three is plenty for one week.'}));
+  const chips = el('div', {class: 'chips'});
+  DAYS.forEach((d, i) => chips.append(el('button', {type: 'button', class: 'chip' + (i === todayIdx() ? ' today' : ''), 'aria-pressed': w.days.includes(d) ? 'true' : 'false', onclick: () => saveWeek({days: w.days.includes(d) ? w.days.filter((x) => x !== d) : DAYS.filter((x) => x === d || w.days.includes(x))})}, d)));
+  wk.append(el('p', {class: 'kicker', text: 'Drawing days'}), chips);
+  wk.append(el('p', {class: 'kicker', text: 'What do you need this week?'}), textBox(w.need, 'Materials, a ride, help from someone…', (v) => saveWeek({need: v}, false)));
+  box.append(wk);
+
+  const ci = el('details', {class: 'card'}, el('summary', {}, el('h2', {class: 'inline', text: 'Sunday check-in (2 minutes)'})));
+  if (todayIdx() === 6 || w.well || w.hard || w.change) ci.open = true;
+  [['well', 'What went well?', 'One thing you are proud of'], ['hard', 'What was hard?', 'No judgement: just name it'], ['change', 'One thing to change next week', 'Small and specific']].forEach(([k, q, ph]) => ci.append(el('p', {class: 'kicker', text: q}), textBox(w[k], ph, (v) => saveWeek({[k]: v}, false))));
+  box.append(ci);
+
+  const monthSel = el('select', {class: 'select', 'aria-label': 'Month'}, PLAN.months.map((m) => el('option', {value: m.month, text: m.label + (m.month === thisMonth() ? ' (this month)' : '')})));
+  monthSel.value = planMonth;
+  monthSel.addEventListener('change', () => { planMonth = monthSel.value; renderPlan(); });
+  const items = PLAN.steps.filter((s) => monthOf(s) === planMonth).sort(sortSteps);
+  const nd = items.filter(isDone).length;
+  const mc = el('div', {class: 'card'}, el('h2', {text: 'Monthly steps'}), monthSel, el('p', {class: 'muted', text: monthInfo(planMonth).focus}), el('p', {text: nd + ' of ' + items.length + ' steps done'}), bar(nd, items.length));
+  if (!items.length) mc.append(el('p', {class: 'muted', text: 'No steps in this month.'}));
+  items.forEach((s) => {
+    const cb = el('input', {type: 'checkbox', 'aria-label': 'Done'}); cb.checked = isDone(s);
+    cb.addEventListener('change', () => setStatus(s.id, cb.checked ? 'Done' : 'Not started'));
+    const mv = el('select', {class: 'move', 'aria-label': 'Move to month'}, PLAN.months.map((m) => el('option', {value: m.month, text: m.label})));
+    mv.value = monthOf(s);
+    mv.addEventListener('change', () => moveStep(s.id, mv.value));
+    const moved = s.month !== monthOf(s) ? el('span', {class: 'tag', text: 'planned for ' + monthLabel(s.month)}) : null;
+    mc.append(el('div', {class: 'step' + (isDone(s) ? ' done' : '')}, el('label', {}, cb, el('span', {text: s.task})), el('div', {class: 'step-meta'}, moved, el('span', {class: 'muted', text: 'Move to'}), mv)));
+  });
+  box.append(mc);
+}
+
+// ---------- shell ----------
+function render() { renderToday(); renderPlan(); }
 
 function show(name) {
   if (!TITLES[name]) name = 'today';
@@ -13,51 +174,52 @@ function show(name) {
   if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
   window.scrollTo(0, 0);
 }
-
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => show(t.dataset.go)));
 document.getElementById('open-settings').addEventListener('click', () => show('settings'));
-show(location.hash.slice(1) || 'today');
 
-// Offline badge
 function netBadge() { document.getElementById('net').hidden = navigator.onLine; }
 window.addEventListener('online', netBadge);
 window.addEventListener('offline', netBadge);
 netBadge();
 
-// Installed or in the browser
 const standalone = window.matchMedia('(display-mode: standalone)').matches;
 document.getElementById('install-state').textContent = standalone
   ? 'Installed on this phone.'
   : 'Open in Chrome, tap the ⋮ menu, then Add to home screen or Install app.';
 
-// Service worker and the "Update ready" prompt
+let lastDay = today();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && today() !== lastDay) { lastDay = today(); render(); } });
+
+async function start() {
+  load();
+  try { PLAN = await fetch('data/plan-steps.json').then((r) => r.json()); } catch (e) { PLAN = {months: [], steps: []}; }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  render();
+  show(location.hash.slice(1) || 'today');
+}
+start();
+
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').then((reg) => {
     const offer = (worker) => {
       if (!worker) return;
-      const banner = document.getElementById('update-banner');
-      banner.hidden = false;
+      document.getElementById('update-banner').hidden = false;
       document.getElementById('update-btn').onclick = () => worker.postMessage('skip-waiting');
     };
     if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
     reg.addEventListener('updatefound', () => {
       const w = reg.installing;
       if (!w) return;
-      w.addEventListener('statechange', () => {
-        if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w);
-      });
+      w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w); });
     });
-    // Look for a new version when the app comes back to the screen.
     document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update(); });
   });
   let reloaded = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloaded) return;
-    reloaded = true;
-    location.reload();
-  });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded) return; reloaded = true; location.reload(); });
   navigator.serviceWorker.addEventListener('message', (e) => {
     if (e.data && e.data.version) document.getElementById('app-version').textContent = e.data.version.replace('pb-v', '');
   });
   navigator.serviceWorker.ready.then((r) => r.active && r.active.postMessage('version'));
 }
+
+window.PB = {weekId, weekEndMonth, openNow, nextStep, setStatus, moveStep, get DATA() { return DATA; }, get PLAN() { return PLAN; }};
