@@ -51,12 +51,17 @@ async function savePhotos(input) {
   }
   return ids;
 }
+// Two ways in: the camera, or photos already on the phone.
 function photoPicker(label = 'Add photos') {
-  const inp = el('input', {type: 'file', accept: 'image/*', multiple: true});
+  const cam = el('input', {type: 'file', accept: 'image/*', capture: 'environment'});
+  const lib = el('input', {type: 'file', accept: 'image/*', multiple: true});
   const st = el('span', {class: 'muted'});
-  inp.addEventListener('change', () => { const n = inp.files.length; st.textContent = n ? n + (n === 1 ? ' photo ready' : ' photos ready') : ''; });
-  const lab = el('label', {class: 'btn photo-btn'}, label, inp);
-  return {node: el('div', {class: 'row'}, lab, st), input: inp, reset: () => { inp.value = ''; st.textContent = ''; }};
+  const all = () => Array.from(cam.files || []).concat(Array.from(lib.files || []));
+  const show = () => { const n = all().length; st.textContent = n ? n + (n === 1 ? ' photo ready' : ' photos ready') : ''; };
+  cam.addEventListener('change', show); lib.addEventListener('change', show);
+  const node = el('div', {class: 'photo-pick'}, el('p', {class: 'kicker', text: label}),
+    el('div', {class: 'row'}, el('label', {class: 'btn photo-btn'}, '📷 Take photo', cam), el('label', {class: 'btn photo-btn alt'}, '🖼 From gallery', lib), st));
+  return {node, input: {get files() { return all(); }}, reset: () => { cam.value = ''; lib.value = ''; st.textContent = ''; }};
 }
 function thumbs(ids, onRemove) {
   const g = el('div', {class: 'thumbs'});
@@ -195,7 +200,7 @@ function coverOf(p) {
   if ((p.final_photos || []).length) return p.final_photos[0];
   for (const e of entriesOf(p.id, 'Progress')) if ((e.photos || []).length) return e.photos[0];
   for (const e of entriesOf(p.id)) if ((e.photos || []).length) return e.photos[0];
-  return null;
+  return (p.photos || [])[0] || null;
 }
 function readiness(p) {
   const items = []; const add = (label, ok, note) => items.push({label, ok: !!ok, note: note || ''});
@@ -226,15 +231,20 @@ function pieceDetailsForm(p, onDone) {
   const method = select(['From life', 'From photo reference', 'From imagination', 'Mixed'], (p && p.method) || 'From life');
   const made = input('date', (p && p.made) || PB.today());
   const notes = el('textarea', {rows: '2', placeholder: 'What it is, what you tried'}); notes.value = (p && p.notes) || '';
-  f.append(el('label', {}, 'Title', title), el('label', {}, 'Category', cat), el('div', {class: 'grid2'}, el('label', {}, 'Medium', medium), el('label', {}, 'How it was drawn', method), el('label', {}, 'Date made', made)), el('label', {}, 'Notes', notes));
+  const ph = photoPicker('Photo of the piece');
+  const have = p ? (p.photos || []) : [];
+  f.append(el('label', {}, 'Title', title), ph.node);
+  if (have.length) f.append(thumbs(have, (i) => { const id = have.splice(i, 1)[0]; photoDel(id); save(); render(); }));
+  f.append(el('label', {}, 'Category', cat), el('div', {class: 'grid2'}, el('label', {}, 'Medium', medium), el('label', {}, 'How it was drawn', method), el('label', {}, 'Date made', made)), el('label', {}, 'Notes', notes));
   const del = p ? el('button', {type: 'button', class: 'btn danger'}, 'Delete piece') : null;
   const sure = p ? el('button', {type: 'button', class: 'btn danger', hidden: true}, 'Delete for good') : null;
-  if (p) { del.onclick = () => { del.hidden = true; sure.hidden = false; }; sure.onclick = () => { D().pieces = D().pieces.filter((x) => x.id !== p.id); D().entries = D().entries.filter((e) => e.piece !== p.id); D().points.forEach((pt) => { if (pt.piece === p.id) pt.piece = ''; }); pieceView = null; save(); onDone(); }; }
+  if (p) { del.onclick = () => { del.hidden = true; sure.hidden = false; }; sure.onclick = () => { (p.photos || []).concat(p.final_photos || []).forEach(photoDel); entriesOf(p.id).forEach((e) => (e.photos || []).forEach(photoDel)); D().pieces = D().pieces.filter((x) => x.id !== p.id); D().entries = D().entries.filter((e) => e.piece !== p.id); D().points.forEach((pt) => { if (pt.piece === p.id) pt.piece = ''; }); pieceView = null; save(); onDone(); }; }
   f.append(el('div', {class: 'row'}, el('button', {type: 'submit', class: 'btn primary'}, 'Save'), el('button', {type: 'button', class: 'btn', onclick: onDone}, 'Cancel'), del, sure));
-  f.addEventListener('submit', (e) => {
+  f.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const added = await savePhotos(ph.input);
     const data = {title: title.value.trim(), category: cat.value, medium: medium.value.trim(), method: method.value, made: made.value, notes: notes.value, updated_at: nowIso()};
-    if (p) Object.assign(p, data); else { const np = Object.assign({id: uid(), created_at: nowIso(), steps: [], final_photos: [], schools: []}, data); D().pieces.push(np); pieceView = np.id; }
+    if (p) Object.assign(p, data, {photos: (p.photos || []).concat(added)}); else { const np = Object.assign({id: uid(), created_at: nowIso(), steps: [], final_photos: [], schools: [], photos: added}, data); D().pieces.push(np); pieceView = np.id; }
     save(); onDone();
   });
   return f;
@@ -276,7 +286,8 @@ function renderPiece(box, p) {
   if (c) photoUrl(c).then((u) => { if (u) im.append(el('img', {src: u, alt: p.title})); }); else im.textContent = 'No photo yet. It shows here once you log a session with a photo or add the final photo.';
   head.append(im, el('h2', {text: p.title || 'Untitled'}), el('p', {class: 'muted', text: [p.category, p.medium, p.method, fmtDate(p.made)].filter(Boolean).join(' · ')}), el('span', {class: 'status s-' + pieceStatus(p).replace(' ', '-').toLowerCase(), text: pieceStatus(p)}));
   if (p.notes) head.append(el('p', {text: p.notes}));
-  head.append(el('button', {type: 'button', class: 'link', onclick: () => { pieceForm = 'edit'; render(); }}, 'Edit details'));
+  if ((p.photos || []).length) head.append(thumbs(p.photos));
+  head.append(el('button', {type: 'button', class: 'link', onclick: () => { pieceForm = 'edit'; render(); }}, 'Edit details or add photos'));
   box.append(head);
 
   // Concept: ideas and inspiration
