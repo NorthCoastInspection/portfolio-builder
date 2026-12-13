@@ -28,5 +28,6 @@ ok(plan.steps.every((s) => months.has(s.month)), 'every step belongs to a listed
 ok(plan.months.length === 14 && plan.months[0].month === '2026-12' && plan.months.at(-1).month === '2028-01', 'months run December 2026 to January 2028');
 ok(plan.steps.every((s) => s.id === `${s.month}-${String(s.step).padStart(2, '0')}`), 'step ids match the dashboard ids');
 ok(plan.steps.every((s) => s.status === 'Not started'), 'all steps start as Not started');
+ok(sw.includes("cache: 'reload'"), 'new versions skip the browser cache when saving offline files');
 console.log(fail ? `\n${fail} check(s) failed` : '\nAll checks passed');
 process.exit(fail ? 1 : 0);

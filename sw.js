@@ -1,6 +1,6 @@
 // Service worker: keeps the app working without signal.
 // Bump VERSION with every release so phones pick up the new files.
-const VERSION = 'pb-v0.6.0';
+const VERSION = 'pb-v0.6.1';
 const SHELL = [
   './',
   './index.html',
@@ -15,7 +15,8 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)));
+  // cache: 'reload' skips the browser's own cache, so a new version never picks up old files.
+  event.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, {cache: 'reload'})))));
   // Wait for the person to tap "Update" before taking over.
 });
 
