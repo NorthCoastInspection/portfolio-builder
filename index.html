@@ -38,35 +38,27 @@
 
     <section class="screen" data-screen="pieces" hidden>
       <p class="eyebrow">Pieces</p>
-      <div class="card">
-        <h2>Your pieces</h2>
-        <p>Coming soon: pieces by category, camera photos and the ready-to-submit checklist.</p>
-      </div>
+      <div id="pieces-body" class="stack"></div>
     </section>
 
     <section class="screen" data-screen="feedback" hidden>
       <p class="eyebrow">Feedback</p>
-      <div class="card">
-        <h2>Feedback</h2>
-        <p>Coming soon: what you're doing well, what to improve and each review.</p>
-      </div>
+      <div id="feedback-body" class="stack"></div>
     </section>
 
     <section class="screen" data-screen="schools" hidden>
       <p class="eyebrow">Schools</p>
-      <div class="card">
-        <h2>Emily Carr and Capilano</h2>
-        <p>Coming soon: key dates, what each school asks for and pieces picked.</p>
-      </div>
+      <div id="schools-body" class="stack"></div>
     </section>
 
     <section class="screen" data-screen="settings" hidden>
       <p class="eyebrow">Settings</p>
+      <div id="settings-body" class="stack"></div>
       <div class="card">
         <h2>About this app</h2>
-        <p>Version <b id="app-version">0.2.0</b></p>
+        <p>Version <b id="app-version">0.6.0</b></p>
         <p id="install-state">—</p>
-        <p class="muted">Your plan ticks and week plans are kept on this phone. Live sharing with parents, backup and restore come in later updates.</p>
+        <p class="muted">Everything is kept on this phone. Live sharing with parents comes in a later update.</p>
       </div>
     </section>
   </main>
@@ -79,6 +71,14 @@
     <button type="button" class="tab" data-go="schools"><span aria-hidden="true">⌂</span>Schools</button>
   </nav>
 
+  <p class="flash" id="flash" role="status" hidden></p>
+  <dialog class="viewer" id="viewer" aria-label="Photo viewer">
+    <img alt="Photo">
+    <div class="row"><button type="button" class="btn small v-prev">Previous</button><span class="viewer-count muted"></span><button type="button" class="btn small v-next">Next</button><button type="button" class="btn small v-close">Close</button></div>
+  </dialog>
+  <datalist id="who-list"><option value="Jayden"></option><option value="Mom"></option><option value="Dad"></option></datalist>
+
   <script src="app.js"></script>
+  <script src="features.js"></script>
 </body>
 </html>

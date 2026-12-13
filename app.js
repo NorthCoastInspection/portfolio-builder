@@ -16,9 +16,10 @@ const fmtWeek = (id) => new Date(id + 'T12:00:00').toLocaleDateString('en-CA', {
 
 // ---------- data ----------
 let PLAN = {months: [], steps: []};
-let DATA = {steps: {}, weeks: {}, log: []};
+const EMPTY = () => ({steps: {}, weeks: {}, log: [], sessions: [], goals: {sessions: 3, hours: 4, steps: 1, pieces: 1}, pieces: [], entries: [], feedback: [], points: [], notes: [], summary: [], schoolTicks: {}, timer: null});
+let DATA = EMPTY();
 
-function load() { try { const d = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); if (d) DATA = Object.assign({steps: {}, weeks: {}, log: []}, d); } catch (e) {} }
+function load() { try { const d = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); if (d) DATA = Object.assign(EMPTY(), d); } catch (e) {} }
 function save() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(DATA)); showSaveError(false); }
   catch (e) { showSaveError(true); }
@@ -94,6 +95,7 @@ function renderToday() {
       el('div', {class: 'row'}, el('button', {type: 'button', class: 'btn primary', onclick: () => { undo = {id: n.s.id, was: statusOf(n.s), task: n.s.task}; setStatus(n.s.id, 'Done'); }}, 'Done ✓'))
     ));
   }
+  (window.PB_TODAY || []).forEach((f) => f(box));
   if (undo) box.append(el('p', {class: 'undo'}, el('span', {text: 'Done ✓ ' + undo.task + ' '}), el('button', {type: 'button', class: 'btn small', onclick: () => { const u = undo; undo = null; setStatus(u.id, u.was); }}, 'Undo')));
 
   const all = PLAN.steps.length; const done = PLAN.steps.filter(isDone).length;
@@ -160,7 +162,7 @@ function renderPlan() {
 }
 
 // ---------- shell ----------
-function render() { renderToday(); renderPlan(); }
+function render() { renderToday(); renderPlan(); (window.PB_RENDER || []).forEach((f) => f()); }
 
 function show(name) {
   if (!TITLES[name]) name = 'today';
@@ -222,4 +224,5 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.ready.then((r) => r.active && r.active.postMessage('version'));
 }
 
-window.PB = {weekId, weekEndMonth, openNow, nextStep, setStatus, moveStep, get DATA() { return DATA; }, get PLAN() { return PLAN; }};
+window.PB = {el, bar, textBox, save, render, show, today, thisMonth, weekId, weekEndMonth, openNow, nextStep, setStatus, moveStep, isDone, monthOf, EMPTY,
+  get DATA() { return DATA; }, set DATA(v) { DATA = Object.assign(EMPTY(), v); }, get PLAN() { return PLAN; }};

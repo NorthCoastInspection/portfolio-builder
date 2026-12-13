@@ -16,3 +16,9 @@ Run `node tests/check.mjs` before each publish.
 
 1. Shell and install (0.1.0)
 2. Plan and Today, kept on the phone (0.2.0)
+3. Focus timer, session log and weekly goals (0.6.0)
+4. Pieces with photos and the ready-to-submit checklist (0.6.0)
+5. Feedback summary, reviews and notes (0.6.0)
+6. Schools, backup and restore (0.6.0)
+
+Entries are kept on the phone (localStorage), photos in IndexedDB. Live sharing with parents comes later.
