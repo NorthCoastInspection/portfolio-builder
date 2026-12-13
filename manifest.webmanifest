@@ -1,0 +1,17 @@
+{
+  "name": "Portfolio Builder",
+  "short_name": "Portfolio",
+  "description": "Plan portfolio work, track pieces and feedback, log focus time, and check progress for Emily Carr and Capilano.",
+  "lang": "en-CA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7ecd6",
+  "theme_color": "#1f8f84",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

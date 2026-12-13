@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f8f84">
+  <meta name="description" content="Jayden's Portfolio Builder">
+  <title>Portfolio Builder</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <h1 id="screen-title">Today</h1>
+    <span class="net" id="net" hidden>Offline</span>
+    <button type="button" class="icon-btn" id="open-settings" aria-label="Settings">⚙</button>
+  </header>
+
+  <div class="banner" id="update-banner" role="status" hidden>
+    <span>Update ready.</span>
+    <button type="button" class="btn" id="update-btn">Reload</button>
+  </div>
+
+  <main id="main">
+    <section class="screen" data-screen="today">
+      <p class="eyebrow">Today</p>
+      <div class="card">
+        <h2>Your next step shows here</h2>
+        <p>Coming in the next update: this week's step, the focus timer and quick session logging.</p>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="plan" hidden>
+      <p class="eyebrow">Plan</p>
+      <div class="card">
+        <h2>This month's steps</h2>
+        <p>Coming soon: monthly steps, week picks, drawing days and the Sunday check-in.</p>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="pieces" hidden>
+      <p class="eyebrow">Pieces</p>
+      <div class="card">
+        <h2>Your pieces</h2>
+        <p>Coming soon: pieces by category, camera photos and the ready-to-submit checklist.</p>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="feedback" hidden>
+      <p class="eyebrow">Feedback</p>
+      <div class="card">
+        <h2>Feedback</h2>
+        <p>Coming soon: what you're doing well, what to improve and each review.</p>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="schools" hidden>
+      <p class="eyebrow">Schools</p>
+      <div class="card">
+        <h2>Emily Carr and Capilano</h2>
+        <p>Coming soon: key dates, what each school asks for and pieces picked.</p>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="settings" hidden>
+      <p class="eyebrow">Settings</p>
+      <div class="card">
+        <h2>About this app</h2>
+        <p>Version <b id="app-version">0.1.0</b></p>
+        <p id="install-state">—</p>
+        <p class="muted">Backup, restore and sign-in come in later updates.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" class="tab on" data-go="today"><span aria-hidden="true">☀</span>Today</button>
+    <button type="button" class="tab" data-go="plan"><span aria-hidden="true">▦</span>Plan</button>
+    <button type="button" class="tab" data-go="pieces"><span aria-hidden="true">✎</span>Pieces</button>
+    <button type="button" class="tab" data-go="feedback"><span aria-hidden="true">✓</span>Feedback</button>
+    <button type="button" class="tab" data-go="schools"><span aria-hidden="true">⌂</span>Schools</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
