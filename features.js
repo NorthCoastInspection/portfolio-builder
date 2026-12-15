@@ -529,11 +529,15 @@ function pointNode(pt, onPiece) {
   n.append(notesNode(pt.id));
   return n;
 }
+function mappedIds() { if (!CATINFO) return null; return new Set(Object.values(CATINFO.categories).flatMap((c) => c.fb).concat(CATINFO.always || [])); }
 function renderFeedback() {
-  const box = document.getElementById('feedback-body'); if (!box) return;
+  const box = document.getElementById('reviews-body'); if (!box) return;
   box.replaceChildren();
+  const mapped = mappedIds();
+  box.append(el('div', {class: 'card'}, el('h2', {text: 'Reviews'}), el('p', {class: 'muted', text: 'The points that apply to a category show on that category\'s page in Pieces. General points and the full reviews are here.'})));
   GROUPS.forEach(([g, label, tickWord]) => {
-    const items = D().summary.filter((s) => s.group === g);
+    const items = D().summary.filter((s) => s.group === g && !(mapped && mapped.has(s.id)));
+    if (!items.length && sumAdd !== g) return;
     const c = el('div', {class: 'card sum-' + g}, el('h2', {text: label}));
     if (!items.length) c.append(el('p', {class: 'muted', text: 'Nothing here yet.'}));
     items.forEach((s) => {
@@ -551,11 +555,14 @@ function renderFeedback() {
       f.append(t, el('button', {type: 'submit', class: 'btn small'}, 'Add'));
       f.addEventListener('submit', (e) => { e.preventDefault(); D().summary.push({id: uid(), group: g, text: t.value.trim(), done: false, created_at: nowIso()}); sumAdd = null; save(); render(); });
       c.append(f);
-    } else c.append(el('button', {type: 'button', class: 'link small', onclick: () => { sumAdd = g; render(); }}, '+ Add a point'));
+    }
     box.append(c);
   });
+  const add = el('select', {class: 'select', 'aria-label': 'Add a general point'}, el('option', {value: '', text: '+ Add a general point to…'}), GROUPS.map(([g, label]) => el('option', {value: g, text: label})));
+  add.addEventListener('change', () => { if (add.value) { sumAdd = add.value; render(); } });
+  if (!sumAdd) box.append(add);
 
-  const rv = el('div', {class: 'card'}, el('h2', {text: 'Review sessions'}));
+  const rv = el('div', {class: 'card'}, el('h2', {text: 'Review sessions'}), el('p', {class: 'muted', text: 'Every comment from each review, with notes. Tag a comment to a piece so it shows on that piece.'}));
   if (fbForm) rv.append(feedbackForm()); else rv.append(el('button', {type: 'button', class: 'btn primary', onclick: () => { fbForm = true; render(); }}, '+ Add feedback'));
   if (!D().feedback.length) rv.append(el('p', {class: 'muted', text: 'No reviews yet.'}));
   D().feedback.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).forEach((fb) => {
@@ -596,6 +603,44 @@ function feedbackForm() {
     fbForm = false; fbOpen.add(id); save(); render();
   });
   return f;
+}
+
+// ================= app feedback (Feedback tab) =================
+const FB_KINDS = ['What works', "What doesn't work", 'A change or new idea', 'A question'];
+function renderAppFeedback() {
+  const box = document.getElementById('feedback-body'); if (!box) return;
+  box.replaceChildren();
+  const list = D().appNotes || (D().appNotes = []);
+  const kind = select(FB_KINDS, FB_KINDS[0]);
+  const t = el('textarea', {class: 'ans', rows: '5', placeholder: 'Tell Dad what works, what doesn\'t, what you\'d change, or ask a question'});
+  const msg = el('p', {class: 'muted small'});
+  const send = el('button', {type: 'button', class: 'btn primary'}, 'Send feedback');
+  send.onclick = async () => {
+    const text = t.value.trim(); if (!text) { msg.textContent = 'Write something first.'; return; }
+    const body = 'Portfolio Builder feedback (' + kind.value + ')\n\n' + text + '\n\nApp version ' + (document.getElementById('app-version') || {}).textContent;
+    const note = {id: uid(), kind: kind.value, text, created_at: nowIso(), sent: false};
+    list.unshift(note); save();
+    try {
+      if (navigator.share) { await navigator.share({title: 'Portfolio Builder feedback', text: body}); note.sent = true; save(); flash('Feedback sent.'); render(); return; }
+    } catch (e) { if (e && e.name === 'AbortError') { msg.textContent = 'Not sent. It is saved below, so you can send it later.'; render(); return; } }
+    try { await navigator.clipboard.writeText(body); msg.textContent = 'Copied. Paste it into a text or email to Dad.'; } catch (e) { msg.textContent = 'Your phone could not open the share menu. It is saved below.'; }
+    render();
+  };
+  box.append(el('div', {class: 'card'}, el('h2', {text: 'App feedback for Dad'}),
+    el('p', {class: 'muted', text: 'Tell Dad what works and what doesn\'t, what you\'d change or add, or ask a question. Send feedback opens your phone\'s share menu, so you can pick text or email.'}),
+    el('label', {class: 'form-inline'}, 'What is it about?', kind), t, el('div', {class: 'row'}, send), msg));
+  if (list.length) {
+    const c = el('div', {class: 'card'}, el('h2', {text: 'Your feedback'}));
+    list.forEach((n) => {
+      const again = el('button', {type: 'button', class: 'link small', onclick: async () => {
+        try { if (navigator.share) { await navigator.share({title: 'Portfolio Builder feedback', text: 'Portfolio Builder feedback (' + n.kind + ')\n\n' + n.text}); n.sent = true; save(); render(); } } catch (e) { /* cancelled */ }
+      }}, n.sent ? 'Send again' : 'Send');
+      const del = el('button', {type: 'button', class: 'link small'}, 'Delete'); const yes = el('button', {type: 'button', class: 'link small danger', hidden: true}, 'Yes, delete');
+      del.onclick = () => { del.hidden = true; yes.hidden = false; }; yes.onclick = () => { D().appNotes = list.filter((x) => x.id !== n.id); save(); render(); };
+      c.append(el('div', {class: 'entry'}, el('p', {class: 'muted', text: [fmtDate(n.created_at), n.kind, n.sent ? 'sent' : 'not sent yet'].join(' · ')}), el('p', {text: n.text}), el('div', {class: 'row'}, again, del, yes)));
+    });
+    box.append(c);
+  }
 }
 
 // ================= slice 6: schools =================
@@ -703,7 +748,7 @@ function renderSettings() {
   if (!last || last < addDays(PB.today(), -7)) box.append(el('p', {class: 'nudge'}, 'No backup this week. ', el('button', {type: 'button', class: 'link', onclick: () => PB.show('settings')}, 'Make one in Settings')));
 });
 
-(window.PB_RENDER = window.PB_RENDER || []).push(renderPieces, renderFeedback, renderSchools, renderSettings);
+(window.PB_RENDER = window.PB_RENDER || []).push(renderPieces, renderSchools, renderFeedback, renderAppFeedback, renderSettings);
 window.PBP = {thumbs, photoPicker, savePhotos, photoDel};
 window.PBX = {openPiece: (id) => { pieceView = id; pieceForm = null; PB.show('pieces'); render(); window.scrollTo(0, 0); }, newPiece: (d) => { const np = Object.assign({id: uid(), created_at: nowIso(), steps: [], final_photos: [], schools: [], photos: [], method: 'From imagination', made: PB.today(), medium: ''}, d); D().pieces.push(np); save(); return np.id; }, readiness, pieceDone, weekStats, streak, finishTimer, startTimer, makeBackup, readBackup, applyBackup, photoKeys, SCHOOLS};
 // One-time load of the set-up Portfolio Day feedback (Thomas's yes, December 13, 2026).
