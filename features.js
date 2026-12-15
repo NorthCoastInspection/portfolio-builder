@@ -612,7 +612,7 @@ function renderAppFeedback() {
   box.replaceChildren();
   const list = D().appNotes || (D().appNotes = []);
   const kind = select(FB_KINDS, FB_KINDS[0]);
-  const t = el('textarea', {class: 'ans', rows: '5', placeholder: 'Tell Dad what works, what doesn\'t, what you\'d change, or ask a question'});
+  const t = el('textarea', {class: 'ans', rows: '5', placeholder: 'What works, what doesn\'t, what you\'d change, or a question'});
   const msg = el('p', {class: 'muted small'});
   const send = el('button', {type: 'button', class: 'btn primary'}, 'Send feedback');
   send.onclick = async () => {
@@ -623,11 +623,11 @@ function renderAppFeedback() {
     try {
       if (navigator.share) { await navigator.share({title: 'Portfolio Builder feedback', text: body}); note.sent = true; save(); flash('Feedback sent.'); render(); return; }
     } catch (e) { if (e && e.name === 'AbortError') { msg.textContent = 'Not sent. It is saved below, so you can send it later.'; render(); return; } }
-    try { await navigator.clipboard.writeText(body); msg.textContent = 'Copied. Paste it into a text or email to Dad.'; } catch (e) { msg.textContent = 'Your phone could not open the share menu. It is saved below.'; }
+    try { await navigator.clipboard.writeText(body); msg.textContent = 'Copied. Paste it into a text or email.'; } catch (e) { msg.textContent = 'Your phone could not open the share menu. It is saved below.'; }
     render();
   };
-  box.append(el('div', {class: 'card'}, el('h2', {text: 'App feedback for Dad'}),
-    el('p', {class: 'muted', text: 'Tell Dad what works and what doesn\'t, what you\'d change or add, or ask a question. Send feedback opens your phone\'s share menu, so you can pick text or email.'}),
+  box.append(el('div', {class: 'card'}, el('h2', {text: 'App feedback'}),
+    el('p', {class: 'muted', text: 'Share what works and what doesn\'t, what you\'d change or add, or ask a question. Send feedback opens your phone\'s share menu, so you can pick text or email.'}),
     el('label', {class: 'form-inline'}, 'What is it about?', kind), t, el('div', {class: 'row'}, send), msg));
   if (list.length) {
     const c = el('div', {class: 'card'}, el('h2', {text: 'Your feedback'}));
