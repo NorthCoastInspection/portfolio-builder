@@ -8,14 +8,26 @@ const D = () => PB.DATA;
 const save = () => PB.save();
 const render = () => PB.render();
 let T = null; // template from data/class-projects.json
+let WF = null; // per-category steps from data/category-workflows.json
 const STAGES = {concept: ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'b1'], plan: ['c1', 'c2', 'c3', 'c4'], final: ['d2']};
 const words = (t) => { const v = String(t || '').trim(); return v ? v.split(/\s+/).length : 0; };
 const stepById = (id) => T && T.parts.flatMap((p) => p.steps).find((s) => s.id === id);
+const wfOf = (p) => (!p.class_project && p.workflow !== 'rubric' && WF && WF.workflows[p.category]) || null;
+function stepsOf(p, stage) {
+  const w = wfOf(p);
+  if (w) return w.stages[stage] || [];
+  if (!T) return [];
+  return (STAGES[stage] || []).map(stepById).filter(Boolean);
+}
+function stepTitle(id) {
+  const s = stepById(id) || (WF && Object.values(WF.workflows).flatMap((w) => Object.values(w.stages).flat()).find((x) => x.id === id));
+  return s ? s.title : null;
+}
+function intro(p, stage) { const w = wfOf(p); return w ? w.intro[stage] + ' Skip any step this piece does not need.' : (stage === 'concept' ? 'Research an artist and connect their themes to your own life. Skip any step this piece does not need.' : null); }
 function g(p) { const r = p.guide || (p.guide = {}); ['steps', 'answers', 'photos', 'checks', 'self', 'skipped'].forEach((k) => { if (!r[k] || typeof r[k] !== 'object') r[k] = {}; }); return r; }
 function done(p, s) { const r = g(p); if (s.kind === 'checks') return s.list.every((_, i) => r.checks[s.id + ':' + i]); return !!r.steps[s.id]; }
 function counts(p, stage) {
-  const ids = stage ? STAGES[stage] : Object.values(STAGES).flat();
-  const list = ids.map(stepById).filter(Boolean).filter((s) => !g(p).skipped[s.id]);
+  const list = (stage ? stepsOf(p, stage) : ['concept', 'plan', 'make', 'final'].flatMap((st) => stepsOf(p, st))).filter((s) => !g(p).skipped[s.id]);
   return {done: list.filter((s) => done(p, s)).length, total: list.length};
 }
 
@@ -60,12 +72,28 @@ function stepNode(p, s) {
   return n;
 }
 
+function switchNode(p) {
+  if (p.class_project || !WF || !WF.workflows[p.category]) return null;
+  const toCat = p.workflow === 'rubric';
+  return el('div', {class: 'row'}, el('button', {type: 'button', class: 'link small', onclick: () => { p.workflow = toCat ? 'category' : 'rubric'; save(); render(); }},
+    toCat ? 'Use the ' + p.category + ' steps instead' : 'Use the art class project steps instead'),
+    el('span', {class: 'muted small', text: ' Answers on both sets are kept.'}));
+}
+// One-time: pieces made before category steps keep the art class steps.
+function keepOldPieces() {
+  const seeds = D().seeds || (D().seeds = {});
+  if (seeds.workflows) return;
+  D().pieces.forEach((p) => { if (!p.workflow) p.workflow = 'rubric'; });
+  seeds.workflows = new Date().toISOString(); save();
+}
+
 // Steps for one stage of a piece, as nodes to add to that stage's card.
 function section(p, stage) {
-  if (!T) return [];
+  const list = stepsOf(p, stage);
+  if (!list.length) return [];
   const c = counts(p, stage);
   const out = [el('p', {class: 'muted', text: c.done + ' of ' + c.total + ' guide steps done'}), bar(c.done, c.total)];
-  STAGES[stage].map(stepById).filter(Boolean).forEach((s) => out.push(stepNode(p, s)));
+  list.forEach((s) => out.push(stepNode(p, s)));
   return out;
 }
 function statementHelp() {
@@ -138,5 +166,6 @@ function renderShortcut() {
 }
 (window.PB_RENDER = window.PB_RENDER || []).push(renderShortcut);
 fetch('data/class-projects.json').then((r) => r.json()).then((j) => { T = j.projects[0]; makePieceOne(); render(); }).catch(() => {});
-window.PBG = {section, selfCheck, statementHelp, classBanner, counts, get T() { return T; }, makePieceOne};
+fetch('data/category-workflows.json').then((r) => r.json()).then((j) => { WF = j; keepOldPieces(); render(); }).catch(() => {});
+window.PBG = {section, selfCheck, statementHelp, classBanner, counts, intro, switchNode, stepTitle, get WF() { return WF; }, get T() { return T; }, makePieceOne};
 })();

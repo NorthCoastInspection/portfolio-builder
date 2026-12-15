@@ -246,7 +246,10 @@ function pieceDetailsForm(p, onDone) {
   const have = p ? (p.photos || []) : [];
   f.append(el('label', {}, 'Title', title), ph.node);
   if (have.length) f.append(thumbs(have, (i) => { const id = have.splice(i, 1)[0]; photoDel(id); save(); render(); }));
-  f.append(el('label', {}, 'Category', cat), el('div', {class: 'grid2'}, el('label', {}, 'Medium', medium), el('label', {}, 'How it was drawn', method), el('label', {}, 'Date made', made)), el('label', {}, 'Notes', notes));
+  const wfHint = el('p', {class: 'muted small'});
+  const showHint = () => { const w = window.PBG && window.PBG.WF && window.PBG.WF.workflows[cat.value]; const st = w ? Object.values(w.stages).flat().length : 0; wfHint.textContent = (p && (p.class_project || p.workflow === 'rubric')) ? '' : (w ? 'This category has its own ' + st + ' guide steps across Concept, Plan, Make and Final. You can skip any of them.' : ''); };
+  cat.addEventListener('change', showHint); showHint();
+  f.append(el('label', {}, 'Category', cat), wfHint, el('div', {class: 'grid2'}, el('label', {}, 'Medium', medium), el('label', {}, 'How it was drawn', method), el('label', {}, 'Date made', made)), el('label', {}, 'Notes', notes));
   const del = p ? el('button', {type: 'button', class: 'btn danger'}, 'Delete piece') : null;
   const sure = p ? el('button', {type: 'button', class: 'btn danger', hidden: true}, 'Delete for good') : null;
   if (p) { del.onclick = () => { del.hidden = true; sure.hidden = false; }; sure.onclick = () => { (p.photos || []).concat(p.final_photos || []).forEach(photoDel); entriesOf(p.id).forEach((e) => (e.photos || []).forEach(photoDel)); D().pieces = D().pieces.filter((x) => x.id !== p.id); D().entries = D().entries.filter((e) => e.piece !== p.id); D().points.forEach((pt) => { if (pt.piece === p.id) pt.piece = ''; }); pieceView = null; save(); onDone(); }; }
@@ -255,7 +258,7 @@ function pieceDetailsForm(p, onDone) {
     e.preventDefault();
     const added = await savePhotos(ph.input);
     const data = {title: title.value.trim(), category: cat.value, medium: medium.value.trim(), method: method.value, made: made.value, notes: notes.value, updated_at: nowIso()};
-    if (p) Object.assign(p, data, {photos: (p.photos || []).concat(added)}); else { const np = Object.assign({id: uid(), created_at: nowIso(), steps: [], final_photos: [], schools: [], photos: added}, data); D().pieces.push(np); pieceView = np.id; }
+    if (p) Object.assign(p, data, {photos: (p.photos || []).concat(added)}); else { const np = Object.assign({id: uid(), created_at: nowIso(), workflow: 'category', steps: [], final_photos: [], schools: [], photos: added}, data); D().pieces.push(np); pieceView = np.id; }
     save(); onDone();
   });
   return f;
@@ -349,8 +352,8 @@ function renderPiece(box, p) {
   const banner = window.PBG && window.PBG.classBanner(p); if (banner) box.append(banner);
 
   // Concept: artist research and personal connection (the rubric's guide steps)
-  const concept = el('div', {class: 'card'}, el('h2', {text: '1. Concept'}), el('p', {class: 'muted', text: 'Research an artist and connect their themes to your own life. Skip any step this piece does not need.'}));
-  if (window.PBG) concept.append(...window.PBG.section(p, 'concept'));
+  const concept = el('div', {class: 'card'}, el('h2', {text: '1. Concept'}), el('p', {class: 'muted', text: (window.PBG && window.PBG.intro(p, 'concept')) || 'Research an artist and connect their themes to your own life.'}));
+  if (window.PBG) { const sw = window.PBG.switchNode(p); if (sw) concept.append(sw); concept.append(...window.PBG.section(p, 'concept')); }
   const older = entriesOf(p.id, 'Idea').concat(entriesOf(p.id, 'Inspiration'));
   if (older.length) { concept.append(el('p', {class: 'kicker', text: 'Earlier ideas and inspiration'})); older.forEach((e) => concept.append(entryNode(e))); }
   stageNotes(concept, p, 'concept');
@@ -358,7 +361,7 @@ function renderPiece(box, p) {
 
   // Plan: steps
   const steps = p.steps || (p.steps = []);
-  const pl = el('div', {class: 'card'}, el('h2', {text: '2. Plan'}), el('p', {class: 'muted', text: 'Brainstorm, gather references, draw thumbnails, and note what you take from the artist.'}));
+  const pl = el('div', {class: 'card'}, el('h2', {text: '2. Plan'}), el('p', {class: 'muted', text: (window.PBG && window.PBG.intro(p, 'plan')) || 'Brainstorm, gather references, draw thumbnails, and note what you take from the artist.'}));
   if (window.PBG) pl.append(...window.PBG.section(p, 'plan'));
   pl.append(el('p', {class: 'kicker', text: 'Your own steps'}), el('p', {class: 'muted', text: steps.length ? steps.filter((s) => s.done).length + ' of ' + steps.length + ' steps done' : 'Break the piece into small steps.'}));
   steps.forEach((s, i) => {
@@ -375,6 +378,7 @@ function renderPiece(box, p) {
   // Make: sessions
   const prog = entriesOf(p.id, 'Progress');
   const mk = el('div', {class: 'card'}, el('h2', {text: '3. Make'}), el('p', {class: 'muted', text: prog.length ? 'Time on this piece: ' + fmtMins(prog.reduce((a, e) => a + (Number(e.minutes) || 0), 0)) + ' over ' + prog.length + (prog.length === 1 ? ' session.' : ' sessions.') : 'Log each session with a photo of where it stands.'}));
+  if (window.PBG) { const it = window.PBG.intro(p, 'make'); if (it) mk.append(el('p', {class: 'muted', text: it})); mk.append(...window.PBG.section(p, 'make')); }
   mk.append(entryForm === 'Progress' ? logForm(() => { entryForm = null; render(); }, {piece: p.id}) : el('button', {type: 'button', class: 'btn primary', onclick: () => { entryForm = 'Progress'; render(); }}, '+ Log a session'));
   prog.forEach((e) => mk.append(entryNode(e)));
   stageNotes(mk, p, 'make');
@@ -401,8 +405,8 @@ function allImages(p) {
   const out = []; const add = (ids, cap) => (ids || []).forEach((id) => out.push({id, cap}));
   add(p.photos, 'Photo of the piece');
   const gd = p.guide || {}; const T = window.PBG && window.PBG.T;
-  const stepTitle = (sid) => { const st = T && T.parts.flatMap((x) => x.steps).find((x) => x.id === sid); return st ? st.title : 'Guide step'; };
-  Object.entries(gd.photos || {}).forEach(([sid, ids]) => add(ids, 'Concept/Plan: ' + stepTitle(sid)));
+  const stepTitle = (sid) => (window.PBG && window.PBG.stepTitle(sid)) || 'Guide step';
+  Object.entries(gd.photos || {}).forEach(([sid, ids]) => add(ids, 'Guide: ' + stepTitle(sid)));
   entriesOf(p.id).slice().reverse().forEach((e) => add(e.photos, [e.kind === 'Note' ? STAGE_NAMES[e.stage] + ' note' : (e.kind === 'Progress' ? 'Make: ' + (e.stage || 'Session') : e.kind), fmtDate(e.date)].filter(Boolean).join(' · ')));
   add(p.final_photos, 'Final photo');
   return out;
@@ -750,7 +754,7 @@ function renderSettings() {
 
 (window.PB_RENDER = window.PB_RENDER || []).push(renderPieces, renderSchools, renderFeedback, renderAppFeedback, renderSettings);
 window.PBP = {thumbs, photoPicker, savePhotos, photoDel};
-window.PBX = {openPiece: (id) => { pieceView = id; pieceForm = null; PB.show('pieces'); render(); window.scrollTo(0, 0); }, newPiece: (d) => { const np = Object.assign({id: uid(), created_at: nowIso(), steps: [], final_photos: [], schools: [], photos: [], method: 'From imagination', made: PB.today(), medium: ''}, d); D().pieces.push(np); save(); return np.id; }, readiness, pieceDone, weekStats, streak, finishTimer, startTimer, makeBackup, readBackup, applyBackup, photoKeys, SCHOOLS};
+window.PBX = {openPiece: (id) => { pieceView = id; pieceForm = null; PB.show('pieces'); render(); window.scrollTo(0, 0); }, newPiece: (d) => { const np = Object.assign({id: uid(), created_at: nowIso(), workflow: 'category', steps: [], final_photos: [], schools: [], photos: [], method: 'From imagination', made: PB.today(), medium: ''}, d); D().pieces.push(np); save(); return np.id; }, readiness, pieceDone, weekStats, streak, finishTimer, startTimer, makeBackup, readBackup, applyBackup, photoKeys, SCHOOLS};
 // One-time load of the set-up Portfolio Day feedback (Thomas's yes, December 13, 2026).
 async function seedFeedback() {
   const seeds = D().seeds || (D().seeds = {});

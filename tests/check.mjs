@@ -46,5 +46,11 @@ ok(plan.steps.filter((s) => s.type === 'piece').length === 12 && plan.steps.ever
 const cats = JSON.parse(readFileSync(join(root, 'data/categories.json'), 'utf8'));
 ok(Object.keys(cats.categories).length === 9, 'a guide for each of the 9 categories');
 ok(Object.values(cats.categories).flatMap((c) => c.fb).concat(cats.always).every((id) => fbs.summary.some((x) => x.id === id)), 'every category feedback link names a real summary point');
+const wf = JSON.parse(readFileSync(join(root, 'data/category-workflows.json'), 'utf8'));
+ok(Object.keys(cats.categories).every((c) => wf.workflows[c]), 'every category has its own Add piece steps');
+const wfSteps = Object.values(wf.workflows).flatMap((w) => ['concept', 'plan', 'make', 'final'].flatMap((st) => w.stages[st] || []));
+ok(Object.values(wf.workflows).every((w) => ['concept', 'plan', 'make', 'final'].every((st) => (w.stages[st] || []).length && w.intro[st])), 'each category has steps and an intro for all four stages');
+ok(new Set(wfSteps.map((s) => s.id)).size === wfSteps.length, 'category step ids are unique');
+ok(wfSteps.every((s) => ['text', 'photo', 'checks'].includes(s.kind) && s.title && s.prompt), 'category steps are complete');
 console.log(fail ? `\n${fail} check(s) failed` : '\nAll checks passed');
 process.exit(fail ? 1 : 0);

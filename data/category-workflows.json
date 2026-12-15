@@ -1,0 +1,661 @@
+{
+ "source": "Custom Add piece steps for each category, built on the art class project's four stages. Written for the app, using the category guides, Portfolio Day points and school asks. December 2026.",
+ "workflows": {
+  "Figure and gesture (from life)": {
+   "key": "fg",
+   "intro": {
+    "concept": "Pick the pose or person and what this piece will show. Draw from life, not photos, where you can.",
+    "plan": "Warm up with gestures, then plan the pose and proportions.",
+    "make": "Work big shapes first, then carry detail into the face, hands and feet.",
+    "final": "Check it against what life drawing needs to show."
+   },
+   "stages": {
+    "concept": [
+     {
+      "id": "fg-c1",
+      "kind": "text",
+      "title": "Model and setting",
+      "prompt": "Who are you drawing, where, and is it from life? A class model, family, a dancer, yourself in a mirror."
+     },
+     {
+      "id": "fg-c2",
+      "kind": "text",
+      "title": "What this piece shows",
+      "prompt": "Gesture set, full figure, or a detailed study of hands, face or feet? Why this one?"
+     },
+     {
+      "id": "fg-c3",
+      "kind": "photo",
+      "title": "Artist to learn from",
+      "prompt": "Find a figure artist whose drawings you like (for example Egon Schiele, Käthe Kollwitz, Jenny Saville). Add one or two of their drawings and note what you notice."
+     }
+    ],
+    "plan": [
+     {
+      "id": "fg-p1",
+      "kind": "photo",
+      "title": "Timed warm-up gestures",
+      "prompt": "Do a set of short poses (30 seconds to 2 minutes): shape, movement and silhouette first, no detail.",
+      "min_photos": 6,
+      "tips": [
+       "Portfolio Day tip: get the big shapes first in fast studies and leave detail for later."
+      ]
+     },
+     {
+      "id": "fg-p2",
+      "kind": "photo",
+      "title": "Proportion check",
+      "prompt": "Block in the pose with a quick skeleton or box figure. Check head-to-body proportion, where the weight sits and the angles of the shoulders and hips."
+     }
+    ],
+    "make": [
+     {
+      "id": "fg-m1",
+      "kind": "text",
+      "title": "Longer pose",
+      "prompt": "Draw the main figure in a longer pose (10 to 30 minutes or more). Log your sessions below."
+     },
+     {
+      "id": "fg-m2",
+      "kind": "photo",
+      "title": "Detail pass: face, hands, feet",
+      "prompt": "Add detail to the face, hands and feet, even if the pose was short. Add a close photo.",
+      "tips": [
+       "Portfolio Day tip: carry the detail from your hand studies into your figures."
+      ]
+     },
+     {
+      "id": "fg-m3",
+      "kind": "text",
+      "title": "Try a pen pass (optional)",
+      "prompt": "Do one pass in pen with no eraser. It builds confidence."
+     }
+    ],
+    "final": [
+     {
+      "id": "fg-f1",
+      "kind": "checks",
+      "title": "Check the drawing",
+      "prompt": "The drawing:",
+      "list": [
+       "Is drawn from life (or says clearly when it is not)",
+       "Has clear movement and a readable silhouette",
+       "Holds together in proportion and weight",
+       "Shows detail in the face, hands or feet",
+       "Shows process: roughs and steps kept on this piece",
+       "Reflects your own choices and voice"
+      ]
+     }
+    ]
+   }
+  },
+  "Observational sketches of people": {
+   "key": "ob",
+   "intro": {
+    "concept": "Pick a public place and what you want to catch there.",
+    "plan": "Go fast. Quick studies first, a page of them is the goal.",
+    "make": "Build a page or spread: a mix of quick catches and one or two longer ones.",
+    "final": "Check that it feels true to the place."
+   },
+   "stages": {
+    "concept": [
+     {
+      "id": "ob-c1",
+      "kind": "text",
+      "title": "Where and when",
+      "prompt": "Where are you drawing? A line-up, a coffee shop, a hockey game, a park, a drive-through."
+     },
+     {
+      "id": "ob-c2",
+      "kind": "text",
+      "title": "What to catch",
+      "prompt": "People waiting, moving, talking? Pick one thing to look for this session."
+     }
+    ],
+    "plan": [
+     {
+      "id": "ob-p1",
+      "kind": "photo",
+      "title": "Quick studies",
+      "prompt": "Do quick studies of people as they move (under a minute each). Expect half to be unfinished. That is fine.",
+      "min_photos": 6
+     },
+     {
+      "id": "ob-p2",
+      "kind": "text",
+      "title": "Familiar subject plus one change",
+      "prompt": "Pick one everyday thing and change it: a hand holding a cup, wearing rings, holding a phone."
+     }
+    ],
+    "make": [
+     {
+      "id": "ob-m1",
+      "kind": "photo",
+      "title": "Longer study",
+      "prompt": "Pick one person or group who stays still and do a longer study (5 to 15 minutes)."
+     },
+     {
+      "id": "ob-m2",
+      "kind": "text",
+      "title": "Set the page",
+      "prompt": "Arrange the best quick studies and the longer one as a page or spread. Add a line about the place."
+     }
+    ],
+    "final": [
+     {
+      "id": "ob-f1",
+      "kind": "checks",
+      "title": "Check the page",
+      "prompt": "The page:",
+      "list": [
+       "Was drawn on location from real people",
+       "Catches gesture and body language, not just outlines",
+       "Has a mix of quick and longer studies",
+       "Gives a sense of the place",
+       "Shows process: roughs and steps kept on this piece",
+       "Reflects your own choices and voice"
+      ]
+     }
+    ]
+   }
+  },
+  "Buildings, interiors, landscapes": {
+   "key": "bl",
+   "intro": {
+    "concept": "Pick the place and what makes it worth drawing.",
+    "plan": "Work out the horizon line, perspective and big value shapes before detail.",
+    "make": "Build from big shapes to detail, and use value to show light and depth.",
+    "final": "Check the space reads and the light makes sense."
+   },
+   "stages": {
+    "concept": [
+     {
+      "id": "bl-c1",
+      "kind": "text",
+      "title": "Place",
+      "prompt": "Where is it: a room at home, a street, a park, a view? Draw on location if you can."
+     },
+     {
+      "id": "bl-c2",
+      "kind": "photo",
+      "title": "Artist to learn from",
+      "prompt": "Find an artist or background painter whose places you like. Add an example and note how they handle space and light."
+     }
+    ],
+    "plan": [
+     {
+      "id": "bl-p1",
+      "kind": "photo",
+      "title": "Thumbnails",
+      "prompt": "Draw small thumbnails trying different viewpoints and crops.",
+      "min_photos": 4
+     },
+     {
+      "id": "bl-p2",
+      "kind": "photo",
+      "title": "Horizon line and perspective",
+      "prompt": "Mark the horizon line and vanishing points. Check the big lines converge."
+     },
+     {
+      "id": "bl-p3",
+      "kind": "photo",
+      "title": "Value plan",
+      "prompt": "Do a quick value sketch in three or four values: light, middle, dark."
+     }
+    ],
+    "make": [
+     {
+      "id": "bl-m1",
+      "kind": "text",
+      "title": "Block in big shapes",
+      "prompt": "Draw the big shapes and main lines first, then add structure."
+     },
+     {
+      "id": "bl-m2",
+      "kind": "text",
+      "title": "Light and detail",
+      "prompt": "Add light, shadow and texture. Keep the most detail where you want the eye to go."
+     }
+    ],
+    "final": [
+     {
+      "id": "bl-f1",
+      "kind": "checks",
+      "title": "Check the drawing",
+      "prompt": "The drawing:",
+      "list": [
+       "Has a clear horizon line and believable perspective",
+       "Uses value to show light and depth",
+       "Leads the eye to a clear focal point",
+       "Could work as a background for a story",
+       "Shows process: roughs and steps kept on this piece",
+       "Reflects your own choices and voice"
+      ]
+     }
+    ]
+   }
+  },
+  "Animals": {
+   "key": "an",
+   "intro": {
+    "concept": "Pick the animal and where you will draw it from life.",
+    "plan": "Gestures first: animals move, so catch the shape and movement fast.",
+    "make": "Build a longer study once you know the animal's shape.",
+    "final": "Check it feels alive and the anatomy holds."
+   },
+   "stages": {
+    "concept": [
+     {
+      "id": "an-c1",
+      "kind": "text",
+      "title": "Animal and place",
+      "prompt": "Which animal, and where: a zoo, a farm, a pet at home? From life where you can."
+     },
+     {
+      "id": "an-c2",
+      "kind": "text",
+      "title": "Why this animal",
+      "prompt": "What draws you to it? Is it for a character or story idea (for example horned animals for the Wendigo idea)?"
+     }
+    ],
+    "plan": [
+     {
+      "id": "an-p1",
+      "kind": "photo",
+      "title": "Gesture studies",
+      "prompt": "Do quick gestures as the animal moves: line of action, shape and silhouette.",
+      "min_photos": 6
+     },
+     {
+      "id": "an-p2",
+      "kind": "photo",
+      "title": "Anatomy notes",
+      "prompt": "Study the skeleton and muscles from a reference. Note how the legs bend and where the weight sits."
+     }
+    ],
+    "make": [
+     {
+      "id": "an-m1",
+      "kind": "text",
+      "title": "Longer study",
+      "prompt": "Draw a longer study of a pose the animal holds (resting, eating). Log your sessions below."
+     },
+     {
+      "id": "an-m2",
+      "kind": "photo",
+      "title": "Texture and detail",
+      "prompt": "Add fur, feathers, scales or horns, and detail in the head and feet."
+     }
+    ],
+    "final": [
+     {
+      "id": "an-f1",
+      "kind": "checks",
+      "title": "Check the drawing",
+      "prompt": "The drawing:",
+      "list": [
+       "Was drawn from life (or says when it was not)",
+       "Shows movement or a believable resting pose",
+       "Has anatomy that holds together",
+       "Has texture where it matters",
+       "Shows process: roughs and steps kept on this piece",
+       "Reflects your own choices and voice"
+      ]
+     }
+    ]
+   }
+  },
+  "Original character designs": {
+   "key": "ch",
+   "intro": {
+    "concept": "Pick the character and write who they are before you draw them.",
+    "plan": "Explore with many rough designs, then pick one.",
+    "make": "Build the sheet: turnaround, expressions and a pose that shows personality.",
+    "final": "Check it reads as one consistent, original character."
+   },
+   "stages": {
+    "concept": [
+     {
+      "id": "ch-c1",
+      "kind": "text",
+      "title": "Character bio",
+      "prompt": "Write a short bio: name, age, where they live, what they want, what they fear.",
+      "rows": 5
+     },
+     {
+      "id": "ch-c2",
+      "kind": "photo",
+      "title": "Inspiration",
+      "prompt": "Add references: clothes, animals, people, shapes, artists or designers you like. Note what you take from each."
+     },
+     {
+      "id": "ch-c3",
+      "kind": "text",
+      "title": "Expected, then twist",
+      "prompt": "Describe the version everyone else would draw, then how you will change it into your own."
+     }
+    ],
+    "plan": [
+     {
+      "id": "ch-p1",
+      "kind": "photo",
+      "title": "Silhouette and shape thumbnails",
+      "prompt": "Draw quick silhouettes and shape ideas. Keep the ones that read at a glance.",
+      "min_photos": 6
+     },
+     {
+      "id": "ch-p2",
+      "kind": "photo",
+      "title": "Pick and refine",
+      "prompt": "Choose one design and refine it: proportions, costume and a colour try."
+     }
+    ],
+    "make": [
+     {
+      "id": "ch-m1",
+      "kind": "photo",
+      "title": "Turnaround",
+      "prompt": "Draw the character from the front, side and back (three-quarter too if you can), with matching proportions."
+     },
+     {
+      "id": "ch-m2",
+      "kind": "photo",
+      "title": "Expression sheet",
+      "prompt": "Draw at least four expressions.",
+      "min_photos": 4
+     },
+     {
+      "id": "ch-m3",
+      "kind": "photo",
+      "title": "Action pose and colour",
+      "prompt": "Draw one pose that shows personality, and a final colour version."
+     }
+    ],
+    "final": [
+     {
+      "id": "ch-f1",
+      "kind": "checks",
+      "title": "Check the design",
+      "prompt": "The character:",
+      "list": [
+       "Is original, not a copy of an existing character",
+       "Reads clearly in silhouette",
+       "Stays consistent across the turnaround and expressions",
+       "Shows personality in pose and expression",
+       "Has a short bio to go with it",
+       "Shows process: roughs and steps kept on this piece",
+       "Reflects your own choices and voice"
+      ]
+     }
+    ]
+   }
+  },
+  "Illustration and storytelling": {
+   "key": "il",
+   "intro": {
+    "concept": "Pick the story moment and connect it to something that matters to you.",
+    "plan": "Gather references and try thumbnails until the story reads.",
+    "make": "Build the image: composition, values and colour that serve the story.",
+    "final": "Check the story reads without words."
+   },
+   "stages": {
+    "concept": [
+     {
+      "id": "il-c1",
+      "kind": "text",
+      "title": "Story or idea",
+      "prompt": "What is the story, scene or six-word memoir? Pick one word to guide this piece."
+     },
+     {
+      "id": "il-c2",
+      "kind": "photo",
+      "title": "Artist or graphic novel to learn from",
+      "prompt": "Find an illustrator or graphic novel. Copy a few panels to learn how they compose, and note what you take from it."
+     },
+     {
+      "id": "il-c3",
+      "kind": "text",
+      "title": "Personal connection",
+      "prompt": "Why does this story matter to you? What part of your life or interests does it connect to?",
+      "rows": 5
+     }
+    ],
+    "plan": [
+     {
+      "id": "il-p1",
+      "kind": "text",
+      "title": "Brainstorm",
+      "prompt": "List ideas for the moment to show. Try the expected one, then twist it."
+     },
+     {
+      "id": "il-p2",
+      "kind": "photo",
+      "title": "References",
+      "prompt": "Add photos of the references you will work from (poses, places, clothes)."
+     },
+     {
+      "id": "il-p3",
+      "kind": "photo",
+      "title": "Thumbnails",
+      "prompt": "Draw thumbnail compositions or a short storyboard.",
+      "min_photos": 6
+     }
+    ],
+    "make": [
+     {
+      "id": "il-m1",
+      "kind": "photo",
+      "title": "Rough and value study",
+      "prompt": "Draw a rough at full size and a quick value study."
+     },
+     {
+      "id": "il-m2",
+      "kind": "photo",
+      "title": "Final image",
+      "prompt": "Ink, paint or colour the final image. Log your sessions below."
+     }
+    ],
+    "final": [
+     {
+      "id": "il-f1",
+      "kind": "checks",
+      "title": "Check the illustration",
+      "prompt": "The illustration:",
+      "list": [
+       "Tells its story without words",
+       "Has a clear focal point and composition",
+       "Uses value and colour to set the mood",
+       "Connects to your own life or ideas",
+       "Shows process: roughs and steps kept on this piece",
+       "Reflects your own choices and voice"
+      ]
+     }
+    ]
+   }
+  },
+  "Experimental or mixed media": {
+   "key": "ex",
+   "intro": {
+    "concept": "Pick a medium beyond pencil and what you want to try with it.",
+    "plan": "Test the medium on small swatches before the real piece.",
+    "make": "Make the piece and keep the steps.",
+    "final": "Check it pushes value, colour or technique."
+   },
+   "stages": {
+    "concept": [
+     {
+      "id": "ex-c1",
+      "kind": "text",
+      "title": "Medium",
+      "prompt": "Which medium (gouache, watercolour, acrylic markers, collage, digital paint)? Is it new to you? Emily Carr asks for at least three mediums across the portfolio."
+     },
+     {
+      "id": "ex-c2",
+      "kind": "photo",
+      "title": "Artist to learn from",
+      "prompt": "Find an artist known for this medium. Add an example and note how they use it."
+     }
+    ],
+    "plan": [
+     {
+      "id": "ex-p1",
+      "kind": "photo",
+      "title": "Swatches and tests",
+      "prompt": "Try the medium on small tests: layering, blending, wet and dry, texture.",
+      "min_photos": 3
+     },
+     {
+      "id": "ex-p2",
+      "kind": "photo",
+      "title": "Colour and value plan",
+      "prompt": "Do a small colour sketch and a value check before the real piece."
+     }
+    ],
+    "make": [
+     {
+      "id": "ex-m1",
+      "kind": "photo",
+      "title": "Work in stages",
+      "prompt": "Photograph each stage as you build up the piece. Log your sessions below.",
+      "min_photos": 3
+     },
+     {
+      "id": "ex-m2",
+      "kind": "text",
+      "title": "What surprised you",
+      "prompt": "What worked, what didn't, and what would you do differently next time?"
+     }
+    ],
+    "final": [
+     {
+      "id": "ex-f1",
+      "kind": "checks",
+      "title": "Check the piece",
+      "prompt": "The piece:",
+      "list": [
+       "Uses a medium beyond pencil",
+       "Pushes value contrast and colour",
+       "Shows a full range of light to dark",
+       "Is finished, not just a test",
+       "Shows process: roughs and steps kept on this piece",
+       "Reflects your own choices and voice"
+      ]
+     }
+    ]
+   }
+  },
+  "Animation": {
+   "key": "am",
+   "intro": {
+    "concept": "Pick the action and character. The 10-second slice worksheets in Plan go deeper.",
+    "plan": "Plan the timing with thumbnails or a short storyboard before animating.",
+    "make": "Rough animation first, then clean-up and colour.",
+    "final": "Check the motion reads and the timing feels right."
+   },
+   "stages": {
+    "concept": [
+     {
+      "id": "am-c1",
+      "kind": "text",
+      "title": "Action and character",
+      "prompt": "What happens, and who does it? One clear action in a few seconds."
+     },
+     {
+      "id": "am-c2",
+      "kind": "photo",
+      "title": "Reference",
+      "prompt": "Film yourself acting it out, or find video reference. Add stills or notes."
+     }
+    ],
+    "plan": [
+     {
+      "id": "am-p1",
+      "kind": "photo",
+      "title": "Storyboard or key poses",
+      "prompt": "Draw the key poses or a short storyboard.",
+      "min_photos": 4
+     },
+     {
+      "id": "am-p2",
+      "kind": "text",
+      "title": "Timing",
+      "prompt": "Note the timing: frames or seconds between key poses, and where it holds or speeds up."
+     }
+    ],
+    "make": [
+     {
+      "id": "am-m1",
+      "kind": "text",
+      "title": "Rough animation",
+      "prompt": "Animate the rough pass and play it back. Fix the timing before cleaning up."
+     },
+     {
+      "id": "am-m2",
+      "kind": "text",
+      "title": "Clean-up and colour",
+      "prompt": "Clean up the lines, add colour and a background if needed. Log your sessions below."
+     }
+    ],
+    "final": [
+     {
+      "id": "am-f1",
+      "kind": "checks",
+      "title": "Check the animation",
+      "prompt": "The animation:",
+      "list": [
+       "Has one clear action that reads",
+       "Has timing that feels right (weight, holds, speed)",
+       "Is cleaned up and coloured, or clearly a test",
+       "Is saved as a video you can submit",
+       "Shows process: roughs and steps kept on this piece",
+       "Reflects your own choices and voice"
+      ]
+     }
+    ]
+   }
+  },
+  "Other practice": {
+   "key": "ot",
+   "intro": {
+    "concept": "Pick the one skill this practice builds.",
+    "plan": "Keep it small: a goal and a time limit.",
+    "make": "Do the study, then note what you learned.",
+    "final": "Check what it taught you."
+   },
+   "stages": {
+    "concept": [
+     {
+      "id": "ot-c1",
+      "kind": "text",
+      "title": "Skill to build",
+      "prompt": "Which skill: values, hands, perspective, a new tool? Balance repetitive studies with playful ones."
+     }
+    ],
+    "plan": [
+     {
+      "id": "ot-p1",
+      "kind": "text",
+      "title": "Goal and time",
+      "prompt": "Set a goal and a time limit, for example 20 value boxes in 30 minutes. A messy first version is fine."
+     }
+    ],
+    "make": [
+     {
+      "id": "ot-m1",
+      "kind": "photo",
+      "title": "The study",
+      "prompt": "Do the study and add photos."
+     }
+    ],
+    "final": [
+     {
+      "id": "ot-f1",
+      "kind": "text",
+      "title": "What you learned",
+      "prompt": "What did this teach you, and where will you use it in a portfolio piece?"
+     }
+    ]
+   }
+  }
+ }
+}
