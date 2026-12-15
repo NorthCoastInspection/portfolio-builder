@@ -11,7 +11,7 @@ let T = null; // template from data/class-projects.json
 const STAGES = {concept: ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'b1'], plan: ['c1', 'c2', 'c3', 'c4'], final: ['d2']};
 const words = (t) => { const v = String(t || '').trim(); return v ? v.split(/\s+/).length : 0; };
 const stepById = (id) => T && T.parts.flatMap((p) => p.steps).find((s) => s.id === id);
-function g(p) { return p.guide || (p.guide = {steps: {}, answers: {}, photos: {}, checks: {}, self: {}, skipped: {}}); }
+function g(p) { const r = p.guide || (p.guide = {}); ['steps', 'answers', 'photos', 'checks', 'self', 'skipped'].forEach((k) => { if (!r[k] || typeof r[k] !== 'object') r[k] = {}; }); return r; }
 function done(p, s) { const r = g(p); if (s.kind === 'checks') return s.list.every((_, i) => r.checks[s.id + ':' + i]); return !!r.steps[s.id]; }
 function counts(p, stage) {
   const ids = stage ? STAGES[stage] : Object.values(STAGES).flat();

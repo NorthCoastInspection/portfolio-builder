@@ -69,19 +69,30 @@ function thumbs(ids, onRemove) {
     const im = el('img', {alt: 'Photo', loading: 'lazy'});
     photoUrl(id).then((u) => { if (u) im.src = u; });
     const a = el('button', {type: 'button', class: 'thumb', 'aria-label': 'Open photo', onclick: () => viewPhoto(ids, i)}, im);
-    g.append(onRemove ? el('div', {class: 'thumb-wrap'}, a, el('button', {type: 'button', class: 'link small', onclick: () => onRemove(i)}, 'Remove')) : a);
+    if (!onRemove) { g.append(a); return; }
+    const rm = el('button', {type: 'button', class: 'link small'}, 'Remove');
+    const yes = el('button', {type: 'button', class: 'link small danger', hidden: true}, 'Yes, remove');
+    rm.onclick = () => { rm.hidden = true; yes.hidden = false; };
+    yes.onclick = () => onRemove(i);
+    g.append(el('div', {class: 'thumb-wrap'}, a, rm, yes));
   });
   return g;
 }
-function viewPhoto(ids, i) {
+// Full-screen viewer: swipe or tap the arrows to move, Close to leave.
+function viewPhoto(ids, i, caps) {
   const d = document.getElementById('viewer');
   const img = d.querySelector('img');
   let k = i;
-  const go = () => { photoUrl(ids[k]).then((u) => { img.src = u || ''; }); d.querySelector('.viewer-count').textContent = (k + 1) + ' of ' + ids.length; };
-  d.querySelector('.v-prev').onclick = () => { k = (k - 1 + ids.length) % ids.length; go(); };
-  d.querySelector('.v-next').onclick = () => { k = (k + 1) % ids.length; go(); };
+  const go = () => { photoUrl(ids[k]).then((u) => { img.src = u || ''; }); d.querySelector('.viewer-count').textContent = (k + 1) + ' of ' + ids.length + (caps && caps[k] ? ' · ' + caps[k] : ''); };
+  const step = (n) => { k = (k + n + ids.length) % ids.length; go(); };
+  d.querySelector('.v-prev').onclick = () => step(-1);
+  d.querySelector('.v-next').onclick = () => step(1);
   d.querySelector('.v-close').onclick = () => d.close();
-  go(); d.showModal();
+  let x0 = null;
+  img.ontouchstart = (e) => { x0 = e.touches[0].clientX; };
+  img.ontouchend = (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); };
+  d.onkeydown = (e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); };
+  go(); if (!d.open) d.showModal();
 }
 
 // ================= slice 3: timer, sessions, goals =================
@@ -259,37 +270,54 @@ function renderPieces() {
   const all = D().pieces; const done = all.filter(pieceDone).length;
   box.append(el('div', {class: 'card'}, el('h2', {text: done + ' of 29 portfolio pieces done'}), bar(Math.min(done, 29), 29),
     el('button', {type: 'button', class: 'btn primary', onclick: () => { pieceForm = 'new'; render(); }}, '+ Add a piece')));
-  const filt = select([['', 'All categories']].concat(CATS.map((c) => [c[0], c[0]])), pieceCat);
-  filt.addEventListener('change', () => { pieceCat = filt.value; render(); });
-  box.append(filt);
-  CATS.filter((c) => !pieceCat || c[0] === pieceCat).forEach(([cat, target]) => {
-    const list = all.filter((x) => (CATS.some((c) => c[0] === x.category) ? x.category : 'Other practice') === cat);
-    const nd = list.filter(pieceDone).length;
-    const g = el('div', {class: 'card'}, el('div', {class: 'cat-head'}, el('h2', {text: cat}), el('span', {class: 'tag', text: target ? nd + ' / ' + target : String(list.length)})));
+  const sortList = (l) => l.sort((a, b) => String(a.made || a.created_at).localeCompare(String(b.made || b.created_at)));
+  const inCat = (cat) => all.filter((x) => (CATS.some((c) => c[0] === x.category) ? x.category : 'Other practice') === cat);
+  const pieceTile = (x) => {
+    const im = el('div', {class: 'cover'}); const c = coverOf(x);
+    if (c) photoUrl(c).then((u) => { if (u) im.append(el('img', {src: u, alt: x.title})); }); else im.textContent = 'No photo yet';
+    return el('button', {type: 'button', class: 'piece-card', onclick: () => { pieceView = x.id; render(); window.scrollTo(0, 0); }}, im, el('b', {text: x.title || 'Untitled'}), el('span', {class: 'status s-' + pieceStatus(x).replace(' ', '-').toLowerCase(), text: pieceStatus(x)}));
+  };
+  if (pieceCat) {
+    // One category's gallery
+    const target = (CATS.find((c) => c[0] === pieceCat) || [0, 0])[1];
+    const list = sortList(inCat(pieceCat)); const nd = list.filter(pieceDone).length;
+    box.replaceChildren();
+    box.append(el('button', {type: 'button', class: 'btn', onclick: () => { pieceCat = ''; render(); window.scrollTo(0, 0); }}, '← All categories'));
+    const g = el('div', {class: 'card'}, el('div', {class: 'cat-head'}, el('h2', {text: pieceCat}), el('span', {class: 'tag', text: target ? nd + ' / ' + target : String(list.length)})));
     if (target) g.append(bar(Math.min(nd, target), target));
-    if (!list.length) g.append(el('p', {class: 'muted', text: 'None yet.'}));
-    const grid = el('div', {class: 'gallery'});
-    list.sort((a, b) => String(a.made || a.created_at).localeCompare(String(b.made || b.created_at))).forEach((x) => {
-      const im = el('div', {class: 'cover'}); const c = coverOf(x);
-      if (c) photoUrl(c).then((u) => { if (u) im.append(el('img', {src: u, alt: x.title})); }); else im.textContent = 'No photo yet';
-      grid.append(el('button', {type: 'button', class: 'piece-card', onclick: () => { pieceView = x.id; render(); window.scrollTo(0, 0); }}, im, el('b', {text: x.title || 'Untitled'}), el('span', {class: 'status s-' + pieceStatus(x).replace(' ', '-').toLowerCase(), text: pieceStatus(x)})));
-    });
+    g.append(el('button', {type: 'button', class: 'btn primary', onclick: () => { pieceForm = 'new'; render(); }}, '+ Add a piece here'));
+    if (!list.length) g.append(el('p', {class: 'muted', text: 'No pieces here yet.'}));
+    const grid = el('div', {class: 'gallery'}); list.forEach((x) => grid.append(pieceTile(x)));
     g.append(grid); box.append(g);
+    return;
+  }
+  CATS.forEach(([cat, target]) => {
+    const list = sortList(inCat(cat)); const nd = list.filter(pieceDone).length;
+    const strip = el('div', {class: 'cat-strip'});
+    list.slice(0, 4).forEach((x) => { const c = coverOf(x); const t = el('span', {class: 'mini'}); if (c) photoUrl(c).then((u) => { if (u) t.append(el('img', {src: u, alt: ''})); }); strip.append(t); });
+    box.append(el('button', {type: 'button', class: 'card cat-card', onclick: () => { pieceCat = cat; render(); window.scrollTo(0, 0); }},
+      el('div', {class: 'cat-head'}, el('h2', {text: cat}), el('span', {class: 'tag', text: target ? nd + ' / ' + target : String(list.length)})),
+      target ? bar(Math.min(nd, target), target) : null,
+      list.length ? strip : null,
+      el('p', {class: 'muted', text: list.length ? list.length + (list.length === 1 ? ' piece' : ' pieces') + ' · tap to open' : 'None yet · tap to open'})));
   });
 }
 
 function renderPiece(box, p) {
-  box.append(el('button', {type: 'button', class: 'btn', onclick: () => { pieceView = null; pieceForm = null; entryForm = null; render(); }}, '← All pieces'));
+  box.append(el('button', {type: 'button', class: 'btn', onclick: () => { pieceView = null; pieceForm = null; entryForm = null; entryEdit = null; pieceCat = (CATS.some((c) => c[0] === p.category) ? p.category : 'Other practice'); render(); window.scrollTo(0, 0); }}, '← ' + (CATS.some((c) => c[0] === p.category) ? p.category : 'Other practice')));
   if (pieceForm === 'edit') { box.append(el('div', {class: 'card'}, el('h2', {text: 'Edit details'}), pieceDetailsForm(p, () => { pieceForm = null; render(); }))); return; }
   const head = el('div', {class: 'card'});
   const c = coverOf(p); const im = el('div', {class: 'cover big'});
   if (c) photoUrl(c).then((u) => { if (u) im.append(el('img', {src: u, alt: p.title})); }); else im.textContent = 'No photo yet. It shows here once you log a session with a photo or add the final photo.';
   head.append(im, el('h2', {text: p.title || 'Untitled'}), el('p', {class: 'muted', text: [p.category, p.medium, p.method, fmtDate(p.made)].filter(Boolean).join(' · ')}), el('span', {class: 'status s-' + pieceStatus(p).replace(' ', '-').toLowerCase(), text: pieceStatus(p)}));
   if (p.notes) head.append(el('p', {text: p.notes}));
-  if ((p.photos || []).length) head.append(thumbs(p.photos));
   head.append(el('button', {type: 'button', class: 'link', onclick: () => { pieceForm = 'edit'; render(); }}, 'Edit details or add photos'));
   box.append(head);
 
+  const gal = allImages(p);
+  const gc = el('div', {class: 'card'}, el('h2', {text: 'Gallery (' + gal.length + ')'}), el('p', {class: 'muted', text: gal.length ? 'Every draft and upload on this piece. Tap one to see it full screen.' : 'Photos you add anywhere on this piece show here.'}));
+  if (gal.length) { const ids = gal.map((x) => x.id); const caps = gal.map((x) => x.cap); const g = el('div', {class: 'thumbs'}); gal.forEach((x, i) => { const im = el('img', {alt: x.cap, loading: 'lazy'}); photoUrl(x.id).then((u) => { if (u) im.src = u; }); g.append(el('button', {type: 'button', class: 'thumb', 'aria-label': 'Open ' + x.cap, onclick: () => viewPhoto(ids, i, caps)}, im)); }); gc.append(g); }
+  box.append(gc);
   const banner = window.PBG && window.PBG.classBanner(p); if (banner) box.append(banner);
 
   // Concept: artist research and personal connection (the rubric's guide steps)
@@ -297,6 +325,7 @@ function renderPiece(box, p) {
   if (window.PBG) concept.append(...window.PBG.section(p, 'concept'));
   const older = entriesOf(p.id, 'Idea').concat(entriesOf(p.id, 'Inspiration'));
   if (older.length) { concept.append(el('p', {class: 'kicker', text: 'Earlier ideas and inspiration'})); older.forEach((e) => concept.append(entryNode(e))); }
+  stageNotes(concept, p, 'concept');
   box.append(concept);
 
   // Plan: steps
@@ -313,17 +342,18 @@ function renderPiece(box, p) {
   const sf = el('form', {class: 'inline'}); const si = el('input', {type: 'text', maxlength: '160', placeholder: 'Add a step', 'aria-label': 'New step'});
   sf.append(si, el('button', {type: 'submit', class: 'btn small'}, 'Add'));
   sf.addEventListener('submit', (e) => { e.preventDefault(); if (!si.value.trim()) return; steps.push({text: si.value.trim(), done: false}); save(); render(); });
-  pl.append(sf); box.append(pl);
+  pl.append(sf); stageNotes(pl, p, 'plan'); box.append(pl);
 
   // Make: sessions
   const prog = entriesOf(p.id, 'Progress');
   const mk = el('div', {class: 'card'}, el('h2', {text: '3. Make'}), el('p', {class: 'muted', text: prog.length ? 'Time on this piece: ' + fmtMins(prog.reduce((a, e) => a + (Number(e.minutes) || 0), 0)) + ' over ' + prog.length + (prog.length === 1 ? ' session.' : ' sessions.') : 'Log each session with a photo of where it stands.'}));
   mk.append(entryForm === 'Progress' ? logForm(() => { entryForm = null; render(); }, {piece: p.id}) : el('button', {type: 'button', class: 'btn primary', onclick: () => { entryForm = 'Progress'; render(); }}, '+ Log a session'));
   prog.forEach((e) => mk.append(entryNode(e)));
+  stageNotes(mk, p, 'make');
   box.append(mk);
 
   // Final
-  box.append(finalCard(p));
+  const fcard = finalCard(p); stageNotes(fcard, p, 'final'); box.append(fcard);
   if (window.PBG) { const fc = el('div', {class: 'card'}, el('h2', {text: 'Check the artwork against the brief'}), ...window.PBG.section(p, 'final')); box.append(fc); const sc = window.PBG.selfCheck(p); if (sc) box.append(sc); }
 
   // Ready to submit
@@ -337,15 +367,70 @@ function renderPiece(box, p) {
   if (fb.length) { const fc = el('div', {class: 'card'}, el('h2', {text: 'Feedback on this piece'})); fb.forEach((pt) => fc.append(pointNode(pt, true))); box.append(fc); }
 }
 
+const STAGE_NAMES = {concept: 'Concept', plan: 'Plan', make: 'Make', final: 'Final'};
+let entryEdit = null; let noteAdd = null;
+function allImages(p) {
+  const out = []; const add = (ids, cap) => (ids || []).forEach((id) => out.push({id, cap}));
+  add(p.photos, 'Photo of the piece');
+  const gd = p.guide || {}; const T = window.PBG && window.PBG.T;
+  const stepTitle = (sid) => { const st = T && T.parts.flatMap((x) => x.steps).find((x) => x.id === sid); return st ? st.title : 'Guide step'; };
+  Object.entries(gd.photos || {}).forEach(([sid, ids]) => add(ids, 'Concept/Plan: ' + stepTitle(sid)));
+  entriesOf(p.id).slice().reverse().forEach((e) => add(e.photos, [e.kind === 'Note' ? STAGE_NAMES[e.stage] + ' note' : (e.kind === 'Progress' ? 'Make: ' + (e.stage || 'Session') : e.kind), fmtDate(e.date)].filter(Boolean).join(' · ')));
+  add(p.final_photos, 'Final photo');
+  return out;
+}
+function stageNotes(card, p, stage) {
+  const notes = entriesOf(p.id, 'Note').filter((e) => e.stage === stage);
+  if (notes.length) { card.append(el('p', {class: 'kicker', text: 'Notes and photos'})); notes.forEach((e) => card.append(entryNode(e))); }
+  if (noteAdd === p.id + ':' + stage) card.append(noteForm(p.id, stage, null));
+  else card.append(el('button', {type: 'button', class: 'link', onclick: () => { noteAdd = p.id + ':' + stage; entryEdit = null; render(); }}, '+ Add a note or photo'));
+}
+function noteForm(pid, stage, e) {
+  const f = el('form', {class: 'form'});
+  const t = el('textarea', {rows: '3', placeholder: 'Your note'}); t.value = e ? (e.text || '') : '';
+  const keep = e ? (e.photos || []).slice() : [];
+  const removed = [];
+  const box = el('div');
+  const drawKeep = () => box.replaceChildren(thumbs(keep, (i) => { removed.push(keep.splice(i, 1)[0]); drawKeep(); }));
+  drawKeep();
+  const ph = photoPicker('Add photos');
+  let stageSel = null; let mins = null;
+  if (e && e.kind === 'Progress') {
+    stageSel = select(['Thumbnails', 'Rough', 'Refining', 'Changes after feedback', 'Final'], e.stage || 'Rough');
+    mins = input('number', String(e.minutes || 0), {min: '0', max: '1440', step: '5', inputmode: 'numeric'});
+  }
+  f.append(t);
+  if (stageSel) f.append(el('div', {class: 'grid2'}, el('label', {}, 'Stage', stageSel), el('label', {}, 'Minutes', mins)));
+  f.append(box, ph.node, el('div', {class: 'row'}, el('button', {type: 'submit', class: 'btn primary'}, 'Save'), el('button', {type: 'button', class: 'btn', onclick: () => { noteAdd = null; entryEdit = null; render(); }}, 'Cancel')));
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const added = await savePhotos(ph.input);
+    if (e) {
+      Object.assign(e, {text: t.value, photos: keep.concat(added), updated_at: nowIso()});
+      if (stageSel) { e.stage = stageSel.value; e.minutes = Math.max(0, Number(mins.value) || 0); }
+      removed.forEach(photoDel); markFinished(pid);
+    } else {
+      if (!t.value.trim() && !added.length) return;
+      D().entries.push({id: uid(), piece: pid, kind: 'Note', stage, text: t.value, photos: added, date: PB.today(), created_at: nowIso()});
+    }
+    noteAdd = null; entryEdit = null; save(); render();
+  });
+  return f;
+}
 function entryNode(e) {
-  const n = el('div', {class: 'entry'}, el('p', {class: 'muted', text: [fmtDate(e.date), e.kind === 'Progress' ? e.stage : e.kind, Number(e.minutes) > 0 ? fmtMins(e.minutes) : ''].filter(Boolean).join(' · ')}));
+  if (entryEdit === e.id) return el('div', {class: 'entry'}, el('p', {class: 'kicker', text: 'Edit'}), noteForm(e.piece, e.stage, e));
+  const label = e.kind === 'Note' ? 'Note' : (e.kind === 'Progress' ? e.stage : e.kind);
+  const n = el('div', {class: 'entry'}, el('p', {class: 'muted', text: [fmtDate(e.date), label, Number(e.minutes) > 0 ? fmtMins(e.minutes) : '', e.updated_at ? 'edited' : ''].filter(Boolean).join(' · ')}));
   if (e.text) n.append(el('p', {text: e.text}));
   if ((e.photos || []).length) n.append(thumbs(e.photos));
+  const edit = e.piece ? el('button', {type: 'button', class: 'link small', onclick: () => { entryEdit = e.id; noteAdd = null; render(); }}, 'Edit') : null;
   const del = el('button', {type: 'button', class: 'link small'}, 'Delete');
-  const sure = el('button', {type: 'button', class: 'link small danger', hidden: true}, 'Delete for good');
-  del.onclick = () => { del.hidden = true; sure.hidden = false; };
+  const sure = el('button', {type: 'button', class: 'link small danger', hidden: true}, 'Yes, delete it and its photos');
+  const keep = el('button', {type: 'button', class: 'link small', hidden: true}, 'Keep it');
+  del.onclick = () => { del.hidden = true; sure.hidden = false; keep.hidden = false; };
+  keep.onclick = () => { del.hidden = false; sure.hidden = true; keep.hidden = true; };
   sure.onclick = () => { D().entries = D().entries.filter((x) => x.id !== e.id); (e.photos || []).forEach(photoDel); if (e.piece) markFinished(e.piece); save(); render(); };
-  n.append(el('div', {class: 'row'}, del, sure));
+  n.append(el('div', {class: 'row'}, edit, del, sure, keep));
   return n;
 }
 function simpleEntryForm(pid, kind) {
