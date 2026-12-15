@@ -117,48 +117,56 @@ function renderPlan() {
   const box = document.getElementById('plan-body');
   box.replaceChildren();
   if (!planMonth) planMonth = PLAN.months.some((m) => m.month === thisMonth()) ? thisMonth() : (PLAN.months[0] || {}).month;
-
   const w = week();
-  const picked = w.picks.map(stepById).filter(Boolean);
-  const wk = el('div', {class: 'card'}, el('h2', {text: 'This week'}), el('p', {class: 'muted', text: 'Week of ' + fmtWeek(weekId()) + '. Pick 1 to 3 steps and the days you will draw.'}));
-  if (!picked.length) wk.append(el('p', {text: 'No steps picked yet.'}));
-  picked.forEach((s) => wk.append(el('div', {class: 'pick' + (isDone(s) ? ' done' : '')},
-    el('span', {text: s.task}),
-    el('button', {type: 'button', class: 'link', onclick: () => saveWeek({picks: w.picks.filter((x) => x !== s.id)})}, 'Unpick'))));
-  const choices = openNow().filter((s) => !w.picks.includes(s.id)).slice(0, 8);
-  if (choices.length && picked.length < 3) {
-    const sel = el('select', {class: 'select', 'aria-label': 'Pick a step for this week'}, el('option', {value: '', text: 'Pick a step…'}), choices.map((s) => el('option', {value: s.id, text: s.task + (monthOf(s) < thisMonth() ? ' (carried over)' : '')})));
-    sel.addEventListener('change', () => { if (sel.value) saveWeek({picks: w.picks.concat(sel.value)}); });
-    wk.append(sel);
-  } else if (picked.length >= 3) wk.append(el('p', {class: 'muted', text: 'Three is plenty for one week.'}));
+  const picks = w.picks.filter((id) => stepById(id));
+  const togglePick = (id) => {
+    if (picks.includes(id)) saveWeek({picks: picks.filter((x) => x !== id)});
+    else if (picks.length < 3) saveWeek({picks: picks.concat(id)});
+  };
+
+  // One list: the month's steps, with up to 3 starred for this week.
+  const monthSel = el('select', {class: 'select', 'aria-label': 'Month'}, PLAN.months.map((m) => el('option', {value: m.month, text: m.label + (m.month === thisMonth() ? ' (this month)' : '')})));
+  monthSel.value = planMonth;
+  monthSel.addEventListener('change', () => { planMonth = monthSel.value; renderPlan(); });
+  const items = PLAN.steps.filter((s) => monthOf(s) === planMonth).sort(sortSteps);
+  const carried = planMonth === thisMonth() ? PLAN.steps.filter((s) => !isDone(s) && monthOf(s) < thisMonth()).sort(sortSteps) : [];
+  const nd = items.filter(isDone).length;
+
   const chips = el('div', {class: 'chips'});
   DAYS.forEach((d, i) => chips.append(el('button', {type: 'button', class: 'chip' + (i === todayIdx() ? ' today' : ''), 'aria-pressed': w.days.includes(d) ? 'true' : 'false', onclick: () => saveWeek({days: w.days.includes(d) ? w.days.filter((x) => x !== d) : DAYS.filter((x) => x === d || w.days.includes(x))})}, d)));
-  wk.append(el('p', {class: 'kicker', text: 'Drawing days'}), chips);
-  wk.append(el('p', {class: 'kicker', text: 'What do you need this week?'}), textBox(w.need, 'Materials, a ride, help from someone…', (v) => saveWeek({need: v}, false)));
-  box.append(wk);
+
+  const card = el('div', {class: 'card'},
+    el('h2', {text: 'Steps'}),
+    el('p', {class: 'muted', text: 'Week of ' + fmtWeek(weekId()) + '. Star 1 to 3 steps for this week (' + picks.length + ' of 3 starred) and tap the days you will draw.'}),
+    el('p', {class: 'kicker', text: 'Drawing days'}), chips,
+    el('p', {class: 'kicker', text: 'Month'}), monthSel,
+    el('p', {class: 'muted', text: monthInfo(planMonth).focus}),
+    el('p', {text: nd + ' of ' + items.length + ' steps done'}), bar(nd, items.length));
+
+  const stepRow = (s) => {
+    const cb = el('input', {type: 'checkbox', 'aria-label': 'Done'}); cb.checked = isDone(s);
+    cb.addEventListener('change', () => setStatus(s.id, cb.checked ? 'Done' : 'Not started'));
+    const starred = picks.includes(s.id);
+    const star = el('button', {type: 'button', class: 'star' + (starred ? ' on' : ''), 'aria-pressed': starred ? 'true' : 'false', 'aria-label': starred ? 'Unstar for this week' : 'Star for this week', disabled: !starred && picks.length >= 3, onclick: () => togglePick(s.id)}, starred ? '★' : '☆');
+    const mv = el('select', {class: 'move', 'aria-label': 'Move to month'}, PLAN.months.map((m) => el('option', {value: m.month, text: m.label})));
+    mv.value = monthOf(s);
+    mv.addEventListener('change', () => moveStep(s.id, mv.value));
+    const moved = s.month !== monthOf(s) ? el('span', {class: 'tag', text: 'planned for ' + monthLabel(s.month)}) : null;
+    return el('div', {class: 'step' + (isDone(s) ? ' done' : '') + (starred ? ' starred' : '')},
+      el('div', {class: 'step-line'}, el('label', {}, cb, el('span', {text: s.task})), star),
+      el('div', {class: 'step-meta'}, starred ? el('span', {class: 'tag week', text: 'This week'}) : null, moved, el('span', {class: 'muted', text: 'Move to'}), mv));
+  };
+  if (carried.length) { card.append(el('p', {class: 'kicker', text: 'Carried over from earlier months'})); carried.forEach((s) => card.append(stepRow(s))); card.append(el('p', {class: 'kicker', text: monthLabel(planMonth)})); }
+  if (!items.length) card.append(el('p', {class: 'muted', text: 'No steps in this month.'}));
+  items.forEach((s) => card.append(stepRow(s)));
+  const elsewhere = picks.map(stepById).filter((s) => s && monthOf(s) !== planMonth && !carried.includes(s));
+  if (elsewhere.length) { card.append(el('p', {class: 'kicker', text: 'Also starred this week'})); elsewhere.forEach((s) => card.append(stepRow(s))); }
+  box.append(card);
 
   const ci = el('details', {class: 'card'}, el('summary', {}, el('h2', {class: 'inline', text: 'Sunday check-in (2 minutes)'})));
   if (todayIdx() === 6 || w.well || w.hard || w.change) ci.open = true;
   [['well', 'What went well?', 'One thing you are proud of'], ['hard', 'What was hard?', 'No judgement: just name it'], ['change', 'One thing to change next week', 'Small and specific']].forEach(([k, q, ph]) => ci.append(el('p', {class: 'kicker', text: q}), textBox(w[k], ph, (v) => saveWeek({[k]: v}, false))));
   box.append(ci);
-
-  const monthSel = el('select', {class: 'select', 'aria-label': 'Month'}, PLAN.months.map((m) => el('option', {value: m.month, text: m.label + (m.month === thisMonth() ? ' (this month)' : '')})));
-  monthSel.value = planMonth;
-  monthSel.addEventListener('change', () => { planMonth = monthSel.value; renderPlan(); });
-  const items = PLAN.steps.filter((s) => monthOf(s) === planMonth).sort(sortSteps);
-  const nd = items.filter(isDone).length;
-  const mc = el('div', {class: 'card'}, el('h2', {text: 'Monthly steps'}), monthSel, el('p', {class: 'muted', text: monthInfo(planMonth).focus}), el('p', {text: nd + ' of ' + items.length + ' steps done'}), bar(nd, items.length));
-  if (!items.length) mc.append(el('p', {class: 'muted', text: 'No steps in this month.'}));
-  items.forEach((s) => {
-    const cb = el('input', {type: 'checkbox', 'aria-label': 'Done'}); cb.checked = isDone(s);
-    cb.addEventListener('change', () => setStatus(s.id, cb.checked ? 'Done' : 'Not started'));
-    const mv = el('select', {class: 'move', 'aria-label': 'Move to month'}, PLAN.months.map((m) => el('option', {value: m.month, text: m.label})));
-    mv.value = monthOf(s);
-    mv.addEventListener('change', () => moveStep(s.id, mv.value));
-    const moved = s.month !== monthOf(s) ? el('span', {class: 'tag', text: 'planned for ' + monthLabel(s.month)}) : null;
-    mc.append(el('div', {class: 'step' + (isDone(s) ? ' done' : '')}, el('label', {}, cb, el('span', {text: s.task})), el('div', {class: 'step-meta'}, moved, el('span', {class: 'muted', text: 'Move to'}), mv)));
-  });
-  box.append(mc);
 }
 
 // ---------- shell ----------
