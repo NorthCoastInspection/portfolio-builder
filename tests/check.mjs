@@ -42,5 +42,6 @@ ok(cp.parts.length === 5 && cp.parts.flatMap((p) => p.steps).length === 14, 'art
 ok(cp.rubric.length === 6 && cp.rubric.every((r) => r.levels.length === 4) && cp.levels.join() === 'Emerging,Developing,Proficient,Extending', 'rubric: 6 criteria on the 4-level scale');
 const ws2 = cp.parts.flatMap((p) => p.steps).filter((s) => s.words).map((s) => s.words.join('-'));
 ok(ws2.join() === '300-500,250-500', 'word ranges: response 300 to 500, statement 250 to 500');
+ok(plan.steps.filter((s) => s.type === 'piece').length === 12 && plan.steps.every((s) => s.type === 'piece' ? s.piece && s.piece.title && s.piece.category : s.type === 'task'), 'plan: 12 pieces to start and 44 other tasks, each piece with a title and category');
 console.log(fail ? `\n${fail} check(s) failed` : '\nAll checks passed');
 process.exit(fail ? 1 : 0);

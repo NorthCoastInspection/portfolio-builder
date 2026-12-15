@@ -28,7 +28,19 @@ function showSaveError(on) { const e = document.getElementById('save-error'); if
 
 const monthOf = (s) => (DATA.steps[s.id] && DATA.steps[s.id].month) || s.month;
 const statusOf = (s) => (DATA.steps[s.id] && DATA.steps[s.id].status) || s.status || 'Not started';
-const isDone = (s) => statusOf(s) === 'Done';
+const linkedPiece = (s) => { const id = DATA.steps[s.id] && DATA.steps[s.id].piece_id; return id ? (DATA.pieces || []).find((p) => p.id === id) || null : null; };
+const isDone = (s) => statusOf(s) === 'Done' || (s.type === 'piece' && !!linkedPiece(s) && !!(window.PBX && window.PBX.pieceDone(linkedPiece(s))));
+function startPiece(s) {
+  const pc = linkedPiece(s); if (pc) { window.PBX.openPiece(pc.id); return; }
+  const id = window.PBX.newPiece({title: s.piece.title, category: s.piece.category, notes: s.task, plan_step: s.id});
+  DATA.steps[s.id] = Object.assign({}, DATA.steps[s.id] || {}, {piece_id: id, status: 'In progress', updated_at: new Date().toISOString()});
+  save(); window.PBX.openPiece(id);
+}
+function stepAction(s, cls = 'btn small') {
+  if (s.type === 'piece') { const pc = linkedPiece(s); return el('button', {type: 'button', class: cls + (pc ? '' : ' primary'), onclick: () => startPiece(s)}, pc ? 'Open piece' : 'Start this piece'); }
+  if (s.slice && window.PBS) return el('button', {type: 'button', class: cls, onclick: () => { show('plan'); window.PBS.openSheet(s.slice); window.scrollTo(0, 0); }}, 'Open worksheet');
+  return null;
+}
 const monthInfo = (m) => PLAN.months.find((x) => x.month === m) || {month: m, label: m, focus: ''};
 const monthLabel = (m) => monthInfo(m).label;
 const stepById = (id) => PLAN.steps.find((s) => s.id === id);
@@ -92,7 +104,8 @@ function renderToday() {
     box.append(el('div', {class: 'card quest'},
       el('p', {class: 'kicker', text: kick}),
       el('p', {class: 'quest-step', text: n.s.task}),
-      el('div', {class: 'row'}, el('button', {type: 'button', class: 'btn primary', onclick: () => { undo = {id: n.s.id, was: statusOf(n.s), task: n.s.task}; setStatus(n.s.id, 'Done'); }}, 'Done ✓'))
+      el('div', {class: 'row'}, n.s.type === 'piece' ? stepAction(n.s, 'btn') : el('button', {type: 'button', class: 'btn primary', onclick: () => { undo = {id: n.s.id, was: statusOf(n.s), task: n.s.task}; setStatus(n.s.id, 'Done'); }}, 'Done ✓'), n.s.type === 'piece' ? null : stepAction(n.s, 'btn')),
+      n.s.type === 'piece' ? el('p', {class: 'muted small', text: 'This step is a piece. It ticks off when the piece is done.'}) : null
     ));
   }
   (window.PB_TODAY || []).forEach((f) => f(box));
@@ -138,21 +151,30 @@ function renderPlan() {
     el('p', {text: nd + ' of ' + items.length + ' steps done'}), bar(nd, items.length));
 
   const stepRow = (s) => {
-    const cb = el('input', {type: 'checkbox', 'aria-label': 'Done'}); cb.checked = isDone(s);
-    cb.addEventListener('change', () => setStatus(s.id, cb.checked ? 'Done' : 'Not started'));
     const starred = picks.includes(s.id);
     const star = el('button', {type: 'button', class: 'star' + (starred ? ' on' : ''), 'aria-pressed': starred ? 'true' : 'false', 'aria-label': starred ? 'Unstar for this week' : 'Star for this week', disabled: !starred && picks.length >= 3, onclick: () => togglePick(s.id)}, starred ? '★' : '☆');
     const mv = el('select', {class: 'move', 'aria-label': 'Move to month'}, PLAN.months.map((m) => el('option', {value: m.month, text: m.label})));
     mv.value = monthOf(s);
     mv.addEventListener('change', () => moveStep(s.id, mv.value));
     const moved = s.month !== monthOf(s) ? el('span', {class: 'tag', text: 'planned for ' + monthLabel(s.month)}) : null;
+    let lead;
+    if (s.type === 'piece') {
+      const pc = linkedPiece(s);
+      const st = isDone(s) ? 'Done' : (pc ? 'In progress' : 'Not started');
+      lead = el('div', {class: 'piece-step'}, el('span', {class: 'status s-' + st.replace(' ', '-').toLowerCase(), text: st}), el('span', {class: 'pstep-text'}, el('b', {text: s.piece.title}), el('span', {class: 'muted small', text: s.task})));
+    } else {
+      const cb = el('input', {type: 'checkbox', 'aria-label': 'Done'}); cb.checked = isDone(s);
+      cb.addEventListener('change', () => setStatus(s.id, cb.checked ? 'Done' : 'Not started'));
+      lead = el('label', {}, cb, el('span', {text: s.task}));
+    }
     return el('div', {class: 'step' + (isDone(s) ? ' done' : '') + (starred ? ' starred' : '')},
-      el('div', {class: 'step-line'}, el('label', {}, cb, el('span', {text: s.task})), star),
-      el('div', {class: 'step-meta'}, starred ? el('span', {class: 'tag week', text: 'This week'}) : null, moved, el('span', {class: 'muted', text: 'Move to'}), mv));
+      el('div', {class: 'step-line'}, lead, star),
+      el('div', {class: 'step-meta'}, stepAction(s), starred ? el('span', {class: 'tag week', text: 'This week'}) : null, moved, el('span', {class: 'muted', text: 'Move to'}), mv));
   };
-  if (carried.length) { card.append(el('p', {class: 'kicker', text: 'Carried over from earlier months'})); carried.forEach((s) => card.append(stepRow(s))); card.append(el('p', {class: 'kicker', text: monthLabel(planMonth)})); }
-  if (!items.length) card.append(el('p', {class: 'muted', text: 'No steps in this month.'}));
-  items.forEach((s) => card.append(stepRow(s)));
+  const section = (title, list, empty) => { card.append(el('p', {class: 'kicker', text: title})); if (!list.length) card.append(el('p', {class: 'muted small', text: empty})); list.forEach((x) => card.append(stepRow(x))); };
+  if (carried.length) section('Carried over from earlier months', carried, '');
+  section('Pieces to start', items.filter((x) => x.type === 'piece'), 'No new pieces this month. Keep going with the ones under way.');
+  section('Other tasks', items.filter((x) => x.type !== 'piece'), 'No other tasks this month.');
   const elsewhere = picks.map(stepById).filter((s) => s && monthOf(s) !== planMonth && !carried.includes(s));
   if (elsewhere.length) { card.append(el('p', {class: 'kicker', text: 'Also starred this week'})); elsewhere.forEach((s) => card.append(stepRow(s))); }
   box.append(card);
@@ -226,5 +248,5 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.ready.then((r) => r.active && r.active.postMessage('version'));
 }
 
-window.PB = {el, bar, textBox, save, render, show, today, thisMonth, weekId, weekEndMonth, openNow, nextStep, setStatus, moveStep, isDone, monthOf, EMPTY,
+window.PB = {startPiece, linkedPiece, el, bar, textBox, save, render, show, today, thisMonth, weekId, weekEndMonth, openNow, nextStep, setStatus, moveStep, isDone, monthOf, EMPTY,
   get DATA() { return DATA; }, set DATA(v) { DATA = Object.assign(EMPTY(), v); }, get PLAN() { return PLAN; }};

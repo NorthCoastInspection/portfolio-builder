@@ -1,5 +1,5 @@
 {
- "source": "Jayden Portfolio Builder dashboard, plan steps, read December 13, 2026",
+ "source": "Jayden Portfolio Builder dashboard, plan steps, read December 13, 2026; sorted into pieces to start and other tasks, December 15, 2026",
  "months": [
   {
    "month": "2026-12",
@@ -78,392 +78,510 @@
    "month": "2026-12",
    "step": 1,
    "task": "Photograph every piece from both sketchbooks and the phone, and log them here.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2026-12-02",
    "month": "2026-12",
    "step": 2,
    "task": "Label each one: from life, from photo, or from imagination. Start with the hand studies.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2026-12-03",
    "month": "2026-12",
    "step": 3,
    "task": "Count pieces against the 29-piece build collection and note the gaps.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2026-12-04",
    "month": "2026-12",
    "step": 4,
    "task": "Buy a pocket sketchbook and a fine pen.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2026-12-05",
    "month": "2026-12",
    "step": 5,
    "task": "Over the holidays, draw family and visitors in short poses, three times a week.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "Holiday short poses",
+    "category": "Figure and gesture (from life)"
+   }
   },
   {
    "id": "2027-01-01",
    "month": "2027-01",
    "step": 1,
    "task": "In each gesture session, add a face, hand or foot with detail to at least one pose.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "Gesture poses with a detailed face, hand or foot",
+    "category": "Figure and gesture (from life)"
+   }
   },
   {
    "id": "2027-01-02",
    "month": "2027-01",
    "step": 2,
    "task": "One week in pen only, no eraser.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "Pen week, no eraser",
+    "category": "Figure and gesture (from life)"
+   }
   },
   {
    "id": "2027-01-03",
    "month": "2027-01",
    "step": 3,
    "task": "Borrow one or two unfamiliar graphic novels from the library. Copy three panels and note why each works.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "Graphic novel panel study",
+    "category": "Illustration and storytelling"
+   }
   },
   {
    "id": "2027-01-04",
    "month": "2027-01",
    "step": 4,
    "task": "Check Emily Carr Spring 2027 teen courses and register for Portfolio Development for Teens if a section fits.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-02-01",
    "month": "2027-02",
    "step": 1,
    "task": "Once a week, draw people in public for 20 minutes: a coffee shop, a bus stop, a hockey game.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "People in public",
+    "category": "Observational sketches of people"
+   }
   },
   {
    "id": "2027-02-02",
    "month": "2027-02",
    "step": 2,
    "task": "Two environment sketches with perspective: a room at home and a street or park.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "Two environment sketches with perspective",
+    "category": "Buildings, interiors, landscapes"
+   }
   },
   {
    "id": "2027-02-03",
    "month": "2027-02",
    "step": 3,
    "task": "Fast studies: big shapes, movement and outline first, detail last.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "Fast studies: shape, movement, outline",
+    "category": "Figure and gesture (from life)"
+   }
   },
   {
    "id": "2027-02-04",
    "month": "2027-02",
    "step": 4,
    "task": "Start the project slice: 20 quick thumbnails of possible original characters.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-01"
   },
   {
    "id": "2027-03-01",
    "month": "2027-03",
    "step": 1,
    "task": "Pick one character from the February thumbnails.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-02"
   },
   {
    "id": "2027-03-02",
    "month": "2027-03",
    "step": 2,
    "task": "Expression sheet: six faces.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-03"
   },
   {
    "id": "2027-03-03",
    "month": "2027-03",
    "step": 3,
    "task": "Turnaround: front, side, three-quarter, back.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-04"
   },
   {
    "id": "2027-03-04",
    "month": "2027-03",
    "step": 4,
    "task": "Short character bio: about five lines.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-05"
   },
   {
    "id": "2027-03-05",
    "month": "2027-03",
    "step": 5,
    "task": "Spring break: one zoo or farm visit to draw animals from life.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "Animals from life: zoo or farm",
+    "category": "Animals"
+   }
   },
   {
    "id": "2027-04-01",
    "month": "2027-04",
    "step": 1,
    "task": "Five value studies in greyscale: light on one object, lit from different sides.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "Five value studies",
+    "category": "Other practice"
+   }
   },
   {
    "id": "2027-04-02",
    "month": "2027-04",
    "step": 2,
    "task": "Colour the character: three palette tests, then one final.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-06"
   },
   {
    "id": "2027-04-03",
    "month": "2027-04",
    "step": 3,
    "task": "Try one new medium for a finished piece, such as gouache, watercolour or acrylic markers.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "Finished piece in a new medium",
+    "category": "Experimental or mixed media"
+   }
   },
   {
    "id": "2027-04-04",
    "month": "2027-04",
    "step": 4,
    "task": "Save colour steps and references for each digital piece.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-05-01",
    "month": "2027-05",
    "step": 1,
    "task": "Write the scene in two or three sentences: who, where, what changes.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-07"
   },
   {
    "id": "2027-05-02",
    "month": "2027-05",
    "step": 2,
    "task": "Storyboard it in 6 to 12 panels.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-07"
   },
   {
    "id": "2027-05-03",
    "month": "2027-05",
    "step": 3,
    "task": "Draw the background for the scene.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-08"
   },
   {
    "id": "2027-05-04",
    "month": "2027-05",
    "step": 4,
    "task": "Finish the six-word memoir piece, one word per session.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "Six-word memoir piece",
+    "category": "Illustration and storytelling"
+   }
   },
   {
    "id": "2027-06-01",
    "month": "2027-06",
    "step": 1,
    "task": "Pocket sketchbook only, three short sessions a week.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-06-02",
    "month": "2027-06",
    "step": 2,
    "task": "Photograph and log everything finished since December.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-07-01",
    "month": "2027-07",
    "step": 1,
    "task": "Key poses for the scene, then in-betweens in rough.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-09"
   },
   {
    "id": "2027-07-02",
    "month": "2027-07",
    "step": 2,
    "task": "Pick the animation software and confirm it is still supported.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-07-03",
    "month": "2027-07",
    "step": 3,
    "task": "Optional: one weekend trying Blender, which is free, to test interest in 3D.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-07-04",
    "month": "2027-07",
    "step": 4,
    "task": "If enrolled: Emily Carr Summer Institute for Teens.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-08-01",
    "month": "2027-08",
    "step": 1,
    "task": "Clean-up and colour on the animation.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-09"
   },
   {
    "id": "2027-08-02",
    "month": "2027-08",
    "step": 2,
    "task": "Add music or sound, ideally your own.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-09"
   },
   {
    "id": "2027-08-03",
    "month": "2027-08",
    "step": 3,
    "task": "Export a final video and keep every stage file.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-09"
   },
   {
    "id": "2027-09-01",
    "month": "2027-09",
    "step": 1,
    "task": "Make the project slice breakdown page or video.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task",
+   "slice": "slice-10"
   },
   {
    "id": "2027-09-02",
    "month": "2027-09",
    "step": 2,
    "task": "For each study set (hands, figures, heads), choose the strongest pieces plus a few early and middle ones.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-09-03",
    "month": "2027-09",
    "step": 3,
    "task": "Photograph or scan all finished pieces in good light at full size.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-09-04",
    "month": "2027-09",
    "step": 4,
    "task": "Book one review: Patrick (CalArts) by Zoom or email, or an Emily Carr private portfolio review.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-09-05",
    "month": "2027-09",
    "step": 5,
    "task": "Check each school's 2028 portfolio page with a parent, who keeps the requirements tracker up to date.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-10-01",
    "month": "2027-10",
    "step": 1,
    "task": "Make changes from the September review.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-10-02",
    "month": "2027-10",
    "step": 2,
    "task": "Apply to Emily Carr through EducationPlannerBC once applications open (October 1).",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-10-03",
    "month": "2027-10",
    "step": 3,
    "task": "Apply to Capilano, then note the SlideRoom upload steps.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-10-04",
    "month": "2027-10",
    "step": 4,
    "task": "Read Emily Carr's three studio assignments and choose one.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-10-05",
    "month": "2027-10",
    "step": 5,
    "task": "Write first drafts: the reflection (about 250 words) and program choice (up to 75 words).",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-10-06",
    "month": "2027-10",
    "step": 6,
    "task": "Check transcript sharing through the BC StudentTranscripts Service.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-11-01",
    "month": "2027-11",
    "step": 1,
    "task": "Complete the chosen Emily Carr studio assignment.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "piece",
+   "piece": {
+    "title": "Emily Carr studio assignment",
+    "category": "Illustration and storytelling"
+   }
   },
   {
    "id": "2027-11-02",
    "month": "2027-11",
    "step": 2,
    "task": "Keep drawing from life wherever you are.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-11-03",
    "month": "2027-11",
    "step": 3,
    "task": "If home: National Portfolio Day at Emily Carr as a final review.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-12-01",
    "month": "2027-12",
    "step": 1,
    "task": "Emily Carr: 10 to 20 images plus process pages.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-12-02",
    "month": "2027-12",
    "step": 2,
    "task": "Capilano: 15 to 24 images, with life drawing first.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-12-03",
    "month": "2027-12",
    "step": 3,
    "task": "Finalize the written parts.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2027-12-04",
    "month": "2027-12",
    "step": 4,
    "task": "Test-upload one piece to each portal.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2028-01-01",
    "month": "2028-01",
    "step": 1,
    "task": "Emily Carr application and documents by January 15, 2028.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2028-01-02",
    "month": "2028-01",
    "step": 2,
    "task": "Emily Carr portfolio by January 31, 2028, through the ECU Admissions Portal.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   },
   {
    "id": "2028-01-03",
    "month": "2028-01",
    "step": 3,
    "task": "Note the Capilano and UFV deadlines, which in older cycles were in March and April.",
-   "status": "Not started"
+   "status": "Not started",
+   "type": "task"
   }
  ]
 }
