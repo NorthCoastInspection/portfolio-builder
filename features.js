@@ -261,6 +261,33 @@ function pieceDetailsForm(p, onDone) {
   return f;
 }
 
+// Category guide: what it is, what schools ask, and the Portfolio Day points that apply.
+let CATINFO = null;
+fetch('data/categories.json').then((r) => r.json()).then((j) => { CATINFO = j; render(); }).catch(() => {});
+function catInfo(cat, target, list) {
+  if (!CATINFO) return null;
+  const c = CATINFO.categories[cat]; if (!c) return null;
+  const card = el('div', {class: 'card cat-info'}, el('h2', {text: 'About this category'}), el('p', {text: c.what}),
+    el('p', {class: 'muted', text: target ? 'Target: ' + target + ' finished pieces out of the 29.' : 'No set target; these don\'t count toward the 29.'}));
+  if (c.schools) card.append(el('p', {class: 'kicker', text: 'What schools ask'}), el('p', {text: c.schools}), el('p', {class: 'muted small', text: 'From the school pages, checked December 4, 2026. Recheck when applications open in fall 2027.'}));
+  const items = c.fb.concat(CATINFO.always || []).map((id) => D().summary.find((x) => x.id === id)).filter(Boolean);
+  if (items.length) {
+    card.append(el('p', {class: 'kicker', text: 'What reviewers said (Portfolio Day)'}));
+    items.forEach((it) => {
+      const g = (GROUPS.find((x) => x[0] === it.group) || [])[1] || '';
+      const tick = (GROUPS.find((x) => x[0] === it.group) || [])[2];
+      const srcs = (it.sources || []).map((id) => D().feedback.find((f) => f.id === id)).filter(Boolean).map((f) => String(f.school || f.source).split(/[,(]/)[0].trim());
+      const row = el('div', {class: 'point' + (it.done && tick === 'Done' ? ' done' : '')}, el('p', {class: 'muted small', text: g + (srcs.length ? ' · ' + srcs.join(', ') : '')}), el('p', {class: 'point-text', text: it.text}));
+      if (tick) { const cb = el('input', {type: 'checkbox'}); cb.checked = !!it.done; cb.addEventListener('change', () => { it.done = cb.checked; it.done_at = cb.checked ? nowIso() : ''; save(); render(); }); row.append(el('label', {class: 'check'}, cb, tick)); }
+      card.append(row);
+    });
+  }
+  const ids = list.map((x) => x.id);
+  const tagged = D().points.filter((pt) => ids.includes(pt.piece));
+  if (tagged.length) { card.append(el('p', {class: 'kicker', text: 'Comments tagged to pieces here'})); tagged.forEach((pt) => card.append(pointNode(pt, true))); }
+  return card;
+}
+
 function renderPieces() {
   const box = document.getElementById('pieces-body'); if (!box) return;
   box.replaceChildren();
@@ -289,6 +316,7 @@ function renderPieces() {
     if (!list.length) g.append(el('p', {class: 'muted', text: 'No pieces here yet.'}));
     const grid = el('div', {class: 'gallery'}); list.forEach((x) => grid.append(pieceTile(x)));
     g.append(grid); box.append(g);
+    const info = catInfo(pieceCat, target, list); if (info) box.append(info);
     return;
   }
   CATS.forEach(([cat, target]) => {

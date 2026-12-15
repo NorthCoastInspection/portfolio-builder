@@ -1,6 +1,6 @@
 // Service worker: keeps the app working without signal.
 // Bump VERSION with every release so phones pick up the new files.
-const VERSION = 'pb-v0.14.0';
+const VERSION = 'pb-v0.15.0';
 const SHELL = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const SHELL = [
   './data/feedback-seed.json',
   './data/slice-worksheets.json',
   './data/class-projects.json',
+  './data/categories.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png'

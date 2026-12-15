@@ -1,0 +1,90 @@
+{
+ "source": "Category descriptions written for the app; school notes from the Build Plan doc (requirements checked December 4, 2026, recheck in fall 2027); feedback ids from the Portfolio Day summary.",
+ "always": [
+  "s-focus-04",
+  "s-improve-05"
+ ],
+ "categories": {
+  "Figure and gesture (from life)": {
+   "what": "Real people drawn from life: quick gesture poses, full figures, and detailed hands, faces and feet.",
+   "schools": "Capilano asks for life drawing first among its 15 to 24 images.",
+   "fb": [
+    "s-focus-01",
+    "s-improve-01",
+    "s-improve-02",
+    "s-strength-02",
+    "s-strength-03",
+    "s-practice-01",
+    "s-practice-02"
+   ]
+  },
+  "Observational sketches of people": {
+   "what": "People drawn where they are: in line, at a coffee shop, at a hockey game. Fast, loose and true to life.",
+   "schools": "",
+   "fb": [
+    "s-focus-02",
+    "s-practice-03",
+    "s-practice-04"
+   ]
+  },
+  "Buildings, interiors, landscapes": {
+   "what": "Rooms, streets, parks and scenery, with the horizon line and perspective worked out.",
+   "schools": "",
+   "fb": [
+    "s-focus-02"
+   ]
+  },
+  "Animals": {
+   "what": "Animals drawn from life, at a zoo, a farm or at home: gestures first, then longer studies.",
+   "schools": "",
+   "fb": [
+    "s-practice-08"
+   ]
+  },
+  "Original character designs": {
+   "what": "Characters of your own: designs, expression sheets, turnarounds and short bios.",
+   "schools": "",
+   "fb": [
+    "s-strength-04",
+    "s-strength-06",
+    "s-focus-03"
+   ]
+  },
+  "Illustration and storytelling": {
+   "what": "Images that tell a story: scenes, comic panels, storyboards and the six-word memoir.",
+   "schools": "",
+   "fb": [
+    "s-practice-05",
+    "s-practice-06",
+    "s-practice-07",
+    "s-practice-09"
+   ]
+  },
+  "Experimental or mixed media": {
+   "what": "Work in mediums beyond pencil, such as gouache, watercolour or acrylic markers, and work that pushes value and colour.",
+   "schools": "Emily Carr asks for at least three mediums across the portfolio.",
+   "fb": [
+    "s-improve-03",
+    "s-improve-04",
+    "s-strength-07"
+   ]
+  },
+  "Animation": {
+   "what": "Moving work: the 10-second slice scene, tests and loops. No set target; the slice is the main piece.",
+   "schools": "",
+   "fb": [
+    "s-strength-05",
+    "s-focus-03",
+    "s-practice-11"
+   ]
+  },
+  "Other practice": {
+   "what": "Studies and practice that build skills but may not go in the portfolio, like value studies. They don't count toward the 29.",
+   "schools": "",
+   "fb": [
+    "s-practice-10",
+    "s-improve-06"
+   ]
+  }
+ }
+}

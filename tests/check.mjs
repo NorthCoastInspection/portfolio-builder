@@ -43,5 +43,8 @@ ok(cp.rubric.length === 6 && cp.rubric.every((r) => r.levels.length === 4) && cp
 const ws2 = cp.parts.flatMap((p) => p.steps).filter((s) => s.words).map((s) => s.words.join('-'));
 ok(ws2.join() === '300-500,250-500', 'word ranges: response 300 to 500, statement 250 to 500');
 ok(plan.steps.filter((s) => s.type === 'piece').length === 12 && plan.steps.every((s) => s.type === 'piece' ? s.piece && s.piece.title && s.piece.category : s.type === 'task'), 'plan: 12 pieces to start and 44 other tasks, each piece with a title and category');
+const cats = JSON.parse(readFileSync(join(root, 'data/categories.json'), 'utf8'));
+ok(Object.keys(cats.categories).length === 9, 'a guide for each of the 9 categories');
+ok(Object.values(cats.categories).flatMap((c) => c.fb).concat(cats.always).every((id) => fbs.summary.some((x) => x.id === id)), 'every category feedback link names a real summary point');
 console.log(fail ? `\n${fail} check(s) failed` : '\nAll checks passed');
 process.exit(fail ? 1 : 0);

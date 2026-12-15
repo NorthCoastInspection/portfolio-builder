@@ -199,3 +199,4 @@ h2.inline { display: inline; }
 .viewer img { flex: 1; min-height: 0; width: 100%; max-height: none; object-fit: contain; margin: 0; touch-action: pan-y; }
 .viewer .row { justify-content: center; padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)); background: #000; }
 .viewer .viewer-count { color: #ddd; }
+.cat-info { border-top: 6px solid var(--teal); }
