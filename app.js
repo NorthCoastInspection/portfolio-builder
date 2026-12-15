@@ -106,9 +106,6 @@ function renderToday() {
     el('p', {class: 'muted', text: `Whole plan: ${done} of ${all} steps done`}), bar(done, all)
   ));
 
-  const w = week(); const ti = todayIdx();
-  const nx = DAYS.slice(ti + 1).find((d) => w.days.includes(d));
-  box.append(el('p', {class: 'muted center', text: w.days.includes(DAYS[ti]) ? 'Today is one of your drawing days.' : (w.days.length ? (nx ? 'Next drawing day: ' + nx + '.' : 'No more drawing days planned this week.') : 'Pick your drawing days in Plan.')}));
 }
 
 // ---------- Plan ----------
@@ -132,13 +129,10 @@ function renderPlan() {
   const carried = planMonth === thisMonth() ? PLAN.steps.filter((s) => !isDone(s) && monthOf(s) < thisMonth()).sort(sortSteps) : [];
   const nd = items.filter(isDone).length;
 
-  const chips = el('div', {class: 'chips'});
-  DAYS.forEach((d, i) => chips.append(el('button', {type: 'button', class: 'chip' + (i === todayIdx() ? ' today' : ''), 'aria-pressed': w.days.includes(d) ? 'true' : 'false', onclick: () => saveWeek({days: w.days.includes(d) ? w.days.filter((x) => x !== d) : DAYS.filter((x) => x === d || w.days.includes(x))})}, d)));
 
   const card = el('div', {class: 'card'},
     el('h2', {text: 'Steps'}),
-    el('p', {class: 'muted', text: 'Week of ' + fmtWeek(weekId()) + '. Star 1 to 3 steps for this week (' + picks.length + ' of 3 starred) and tap the days you will draw.'}),
-    el('p', {class: 'kicker', text: 'Drawing days'}), chips,
+    el('p', {class: 'muted', text: 'Week of ' + fmtWeek(weekId()) + '. Star 1 to 3 steps for this week (' + picks.length + ' of 3 starred).'}),
     el('p', {class: 'kicker', text: 'Month'}), monthSel,
     el('p', {class: 'muted', text: monthInfo(planMonth).focus}),
     el('p', {text: nd + ' of ' + items.length + ' steps done'}), bar(nd, items.length));
