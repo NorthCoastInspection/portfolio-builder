@@ -21,5 +21,6 @@ Run `node tests/check.mjs` before each publish.
 5. Feedback summary, reviews and notes (0.6.0)
 6. Schools, backup and restore (0.6.0)
 7. Portfolio Day feedback loaded (0.7.0); project slice worksheets in Plan (0.8.0)
+8. Art teacher's rubric as the guide inside every piece; the class project is Piece 1 (0.12.0)
 
 Entries are kept on the phone (localStorage), photos in IndexedDB. Live sharing with parents comes later.

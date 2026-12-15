@@ -184,3 +184,7 @@ h2.inline { display: inline; }
 .star:disabled { opacity: .3; }
 .step.starred { background: rgba(240,185,58,.15); border-radius: 8px; padding-left: 6px; padding-right: 6px; }
 .tag.week { background: var(--rust); color: #fff; border-color: var(--rust); }
+.gstep { border-top: 1px solid rgba(27,27,27,.2); padding: 10px 0; display: grid; gap: 6px; }
+.gstep.ok > .cat-head b { color: var(--teal); }
+.gstep.skipped { opacity: .6; }
+.class-banner { border-top: 6px solid var(--rust); }

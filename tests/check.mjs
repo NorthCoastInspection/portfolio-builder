@@ -16,7 +16,7 @@ const sw = readFileSync(join(root, 'sw.js'), 'utf8');
 const shell = [...sw.matchAll(/'\.\/([^']*)'/g)].map((x) => x[1]).filter(Boolean);
 for (const f of shell) ok(existsSync(join(root, f)), `offline file exists: ${f}`);
 const html = readFileSync(join(root, 'index.html'), 'utf8');
-for (const ref of ['manifest.webmanifest', 'app.css', 'app.js', 'features.js', 'slice.js', 'project.js']) ok(html.includes(ref) && shell.includes(ref), `index.html uses ${ref} and it is cached for offline`);
+for (const ref of ['manifest.webmanifest', 'app.css', 'app.js', 'features.js', 'slice.js', 'guide.js']) ok(html.includes(ref) && shell.includes(ref), `index.html uses ${ref} and it is cached for offline`);
 ok(!/href="\/|src="\//.test(html), 'no root-absolute paths in index.html');
 ok(/VERSION = 'pb-v\d+\.\d+\.\d+'/.test(sw), 'service worker has a version number');
 

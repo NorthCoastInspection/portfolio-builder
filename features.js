@@ -290,18 +290,20 @@ function renderPiece(box, p) {
   head.append(el('button', {type: 'button', class: 'link', onclick: () => { pieceForm = 'edit'; render(); }}, 'Edit details or add photos'));
   box.append(head);
 
-  // Concept: ideas and inspiration
-  const concept = el('div', {class: 'card'}, el('h2', {text: '1. Concept'}), el('p', {class: 'muted', text: 'Ideas, thumbnails and reference that feed the piece.'}));
-  ['Idea', 'Inspiration'].forEach((kind) => {
-    entriesOf(p.id, kind).forEach((e) => concept.append(entryNode(e)));
-    if (entryForm === kind) concept.append(simpleEntryForm(p.id, kind));
-    else concept.append(el('button', {type: 'button', class: 'link', onclick: () => { entryForm = kind; render(); }}, '+ Add ' + (kind === 'Idea' ? 'an idea' : 'inspiration')));
-  });
+  const banner = window.PBG && window.PBG.classBanner(p); if (banner) box.append(banner);
+
+  // Concept: artist research and personal connection (the rubric's guide steps)
+  const concept = el('div', {class: 'card'}, el('h2', {text: '1. Concept'}), el('p', {class: 'muted', text: 'Research an artist and connect their themes to your own life. Skip any step this piece does not need.'}));
+  if (window.PBG) concept.append(...window.PBG.section(p, 'concept'));
+  const older = entriesOf(p.id, 'Idea').concat(entriesOf(p.id, 'Inspiration'));
+  if (older.length) { concept.append(el('p', {class: 'kicker', text: 'Earlier ideas and inspiration'})); older.forEach((e) => concept.append(entryNode(e))); }
   box.append(concept);
 
   // Plan: steps
   const steps = p.steps || (p.steps = []);
-  const pl = el('div', {class: 'card'}, el('h2', {text: '2. Plan'}), el('p', {class: 'muted', text: steps.length ? steps.filter((s) => s.done).length + ' of ' + steps.length + ' steps done' : 'Break the piece into small steps.'}));
+  const pl = el('div', {class: 'card'}, el('h2', {text: '2. Plan'}), el('p', {class: 'muted', text: 'Brainstorm, gather references, draw thumbnails, and note what you take from the artist.'}));
+  if (window.PBG) pl.append(...window.PBG.section(p, 'plan'));
+  pl.append(el('p', {class: 'kicker', text: 'Your own steps'}), el('p', {class: 'muted', text: steps.length ? steps.filter((s) => s.done).length + ' of ' + steps.length + ' steps done' : 'Break the piece into small steps.'}));
   steps.forEach((s, i) => {
     const cb = el('input', {type: 'checkbox'}); cb.checked = !!s.done;
     cb.addEventListener('change', () => { s.done = cb.checked; save(); render(); });
@@ -322,6 +324,7 @@ function renderPiece(box, p) {
 
   // Final
   box.append(finalCard(p));
+  if (window.PBG) { const fc = el('div', {class: 'card'}, el('h2', {text: 'Check the artwork against the brief'}), ...window.PBG.section(p, 'final')); box.append(fc); const sc = window.PBG.selfCheck(p); if (sc) box.append(sc); }
 
   // Ready to submit
   const items = readiness(p); const miss = items.filter((x) => !x.ok).length;
@@ -368,14 +371,14 @@ function finalCard(p) {
   const ref = el('textarea', {rows: '2', placeholder: 'What you used, and how and why you used it'}); ref.value = p.reference_credit || '';
   const ai = select(['', 'No AI used', 'AI used'], p.ai_use); ai.options[0].text = 'Choose one';
   const aid = el('textarea', {rows: '2', placeholder: 'Tool, date, prompt, and how it was used'}); aid.value = p.ai_detail || '';
-  const stmt = el('textarea', {rows: '4', maxlength: '1200', placeholder: 'What it is, why this medium, what changed along the way (50 to 100 words)'}); stmt.value = p.statement || '';
-  const wc = el('p', {class: 'muted'}); const count = () => { const v = stmt.value.trim(); wc.textContent = (v ? v.split(/\s+/).length : 0) + ' words'; }; count();
+  const stmt = el('textarea', {rows: '4', maxlength: '1200', placeholder: 'Your artist statement'}); stmt.value = p.statement || '';
+  const wc = el('p', {class: 'muted'}); const count = () => { const v = stmt.value.trim(); wc.textContent = (v ? v.split(/\s+/).length : 0) + ' words (aim for 250 to 500)'; }; count();
   stmt.addEventListener('input', count);
   const schools = el('div', {class: 'chips'});
   ['Emily Carr', 'Capilano'].forEach((s) => { const cb = el('input', {type: 'checkbox', value: s}); cb.checked = (p.schools || []).includes(s); schools.append(el('label', {class: 'check'}, cb, s)); });
   f.append(thumbs(p.final_photos || [], (i) => { const id = p.final_photos.splice(i, 1)[0]; photoDel(id); markFinished(p.id); save(); render(); }), el('p', {class: 'muted', text: 'Shoot it flat, in daylight, no flash.'}), ph.node,
     el('label', {}, 'Size', size), el('label', {}, 'Originality', orig), el('label', {}, 'Reference credit (Emily Carr asks you to explain any referenced material)', ref),
-    el('label', {}, 'AI use', ai), el('label', {}, 'AI details', aid), el('label', {}, 'Artist statement', stmt), wc, el('p', {class: 'kicker', text: 'Picked for'}), schools,
+    el('label', {}, 'AI use', ai), el('label', {}, 'AI details', aid), el('label', {}, 'Artist statement', stmt), window.PBG ? window.PBG.statementHelp() : null, wc, el('p', {class: 'kicker', text: 'Picked for'}), schools,
     el('button', {type: 'submit', class: 'btn primary'}, 'Save final details'));
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
