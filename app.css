@@ -174,3 +174,7 @@ h2.inline { display: inline; }
 .photo-pick { display: grid; gap: 4px; }
 .photo-pick .kicker { margin: 0; }
 .photo-btn.alt { background: var(--card) !important; color: var(--ink) !important; }
+.part-head { padding: 4px 2px 0; }
+.part-head h2 { margin: 6px 0 2px; font-size: 1.15rem; color: var(--rust); }
+.part-head p { margin: 0; }
+.nudge-left { color: var(--rust); font-size: .9rem; margin: 4px 0; }

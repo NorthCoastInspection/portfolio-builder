@@ -589,7 +589,7 @@ function renderSettings() {
 
 (window.PB_RENDER = window.PB_RENDER || []).push(renderPieces, renderFeedback, renderSchools, renderSettings);
 window.PBP = {thumbs, photoPicker, savePhotos, photoDel};
-window.PBX = {readiness, pieceDone, weekStats, streak, finishTimer, startTimer, makeBackup, readBackup, applyBackup, photoKeys, SCHOOLS};
+window.PBX = {openPiece: (id) => { pieceView = id; pieceForm = null; PB.show('pieces'); render(); window.scrollTo(0, 0); }, newPiece: (d) => { const np = Object.assign({id: uid(), created_at: nowIso(), steps: [], final_photos: [], schools: [], photos: [], method: 'From imagination', made: PB.today(), medium: ''}, d); D().pieces.push(np); save(); return np.id; }, readiness, pieceDone, weekStats, streak, finishTimer, startTimer, makeBackup, readBackup, applyBackup, photoKeys, SCHOOLS};
 // One-time load of the set-up Portfolio Day feedback (Thomas's yes, December 13, 2026).
 async function seedFeedback() {
   const seeds = D().seeds || (D().seeds = {});

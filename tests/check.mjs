@@ -16,7 +16,7 @@ const sw = readFileSync(join(root, 'sw.js'), 'utf8');
 const shell = [...sw.matchAll(/'\.\/([^']*)'/g)].map((x) => x[1]).filter(Boolean);
 for (const f of shell) ok(existsSync(join(root, f)), `offline file exists: ${f}`);
 const html = readFileSync(join(root, 'index.html'), 'utf8');
-for (const ref of ['manifest.webmanifest', 'app.css', 'app.js', 'features.js', 'slice.js']) ok(html.includes(ref) && shell.includes(ref), `index.html uses ${ref} and it is cached for offline`);
+for (const ref of ['manifest.webmanifest', 'app.css', 'app.js', 'features.js', 'slice.js', 'project.js']) ok(html.includes(ref) && shell.includes(ref), `index.html uses ${ref} and it is cached for offline`);
 ok(!/href="\/|src="\//.test(html), 'no root-absolute paths in index.html');
 ok(/VERSION = 'pb-v\d+\.\d+\.\d+'/.test(sw), 'service worker has a version number');
 
@@ -37,5 +37,10 @@ const ws = JSON.parse(readFileSync(join(root, 'data/slice-worksheets.json'), 'ut
 ok(ws.length === 10 && ws.every((w, i) => w.order === i + 1), 'slice has 10 worksheets in order');
 ok(ws.every((w) => w.steps.length && w.done.length && w.tips.length), 'every worksheet has steps, a done list and tips');
 ok(!JSON.stringify(ws).includes('Catalogue') && !JSON.stringify(ws).includes('Slice tab'), 'worksheets use the app\'s own screen names');
+const cp = JSON.parse(readFileSync(join(root, 'data/class-projects.json'), 'utf8')).projects[0];
+ok(cp.parts.length === 5 && cp.parts.flatMap((p) => p.steps).length === 14, 'art class project: 4 parts plus the statement, 14 steps');
+ok(cp.rubric.length === 6 && cp.rubric.every((r) => r.levels.length === 4) && cp.levels.join() === 'Emerging,Developing,Proficient,Extending', 'rubric: 6 criteria on the 4-level scale');
+const ws2 = cp.parts.flatMap((p) => p.steps).filter((s) => s.words).map((s) => s.words.join('-'));
+ok(ws2.join() === '300-500,250-500', 'word ranges: response 300 to 500, statement 250 to 500');
 console.log(fail ? `\n${fail} check(s) failed` : '\nAll checks passed');
 process.exit(fail ? 1 : 0);

@@ -1,0 +1,276 @@
+{
+ "projects": [
+  {
+   "id": "artist-research",
+   "title": "Artist Research & Personal Response Project",
+   "course": "Portfolio Development / Advanced Art (art class project)",
+   "overview": "Study a historical or contemporary artist, then make an original portfolio piece that connects to their themes in your own voice. The goal is not to copy the artist's work.",
+   "question": "How can studying the work of another artist help us better understand and communicate our own experiences, ideas, and identity through art?",
+   "source": "From the project sheet and rubric Jayden's art teacher handed out, December 2026. Wording kept close to the sheet.",
+   "parts": [
+    {
+     "id": "p1",
+     "title": "Part 1: Artist research",
+     "goal": "Choose a historical or contemporary artist whose work interests you, and research them.",
+     "steps": [
+      {
+       "id": "a1",
+       "kind": "text",
+       "title": "Choose your artist",
+       "prompt": "Who did you choose, and why does their work interest you?",
+       "tips": [
+        "Historical: Frida Kahlo, Käthe Kollwitz, Egon Schiele, Vincent van Gogh, Georgia O'Keeffe, Salvador Dalí, Rembrandt, Francisco Goya",
+        "Contemporary: Kehinde Wiley, Jenny Saville, Ai Weiwei, Kiki Smith, Yayoi Kusama, Kent Monkman, Shuvinai Ashoona, Brian Jungen, Banksy, Cindy Sherman"
+       ]
+      },
+      {
+       "id": "a2",
+       "kind": "text",
+       "title": "Artist background",
+       "prompt": "Research the artist's background.",
+       "list": [
+        "Full name",
+        "Nationality",
+        "Time period or career timeline",
+        "Medium(s) used",
+        "Major accomplishments or contributions to the art world"
+       ]
+      },
+      {
+       "id": "a3",
+       "kind": "photo",
+       "title": "Artistic themes (3 to 5)",
+       "prompt": "Identify 3 to 5 recurring themes in the artist's work. For each theme, describe how it appears in their work and give at least one artwork as evidence. Add photos of the artworks.",
+       "tips": [
+        "Examples: identity, memory, family, culture, mental health, environment, social justice, spirituality, nature, consumerism, technology, mythology, human relationships"
+       ]
+      },
+      {
+       "id": "a4",
+       "kind": "text",
+       "title": "Visual analysis: Elements of Art",
+       "prompt": "How does the artist use each element?",
+       "list": [
+        "Line",
+        "Shape",
+        "Form",
+        "Colour",
+        "Value",
+        "Texture",
+        "Space"
+       ]
+      },
+      {
+       "id": "a5",
+       "kind": "text",
+       "title": "Visual analysis: Principles of Design",
+       "prompt": "How does the artist use each principle?",
+       "list": [
+        "Balance",
+        "Contrast",
+        "Emphasis",
+        "Movement",
+        "Rhythm",
+        "Pattern",
+        "Unity",
+        "Variety"
+       ]
+      },
+      {
+       "id": "a6",
+       "kind": "text",
+       "title": "Visual analysis: what to consider",
+       "prompt": "Answer these three questions.",
+       "list": [
+        "What visual choices make the artist's work recognizable?",
+        "What materials and techniques do they use?",
+        "How do these choices support the themes or messages in their work?"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "title": "Part 2: Theme exploration and personal connection",
+     "goal": "Choose one or more of the artist's themes that connect to your own life, experiences, interests, beliefs or observations.",
+     "steps": [
+      {
+       "id": "b1",
+       "kind": "text",
+       "title": "Personal response (300 to 500 words)",
+       "words": [
+        300,
+        500
+       ],
+       "rows": 10,
+       "prompt": "Write a response that addresses each question.",
+       "list": [
+        "Which theme(s) did you choose?",
+        "Why do these theme(s) resonate with you?",
+        "What personal experiences, memories, questions, or perspectives connect to the theme?",
+        "How might you explore this theme visually in your own artwork?",
+        "How will your artwork differ from the artist's while still being inspired by their ideas?"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "Part 3: Planning and development",
+     "goal": "Create a planning page.",
+     "steps": [
+      {
+       "id": "c1",
+       "kind": "text",
+       "title": "Brainstormed concepts",
+       "prompt": "List your ideas for the artwork."
+      },
+      {
+       "id": "c2",
+       "kind": "photo",
+       "title": "Visual references",
+       "prompt": "Add photos of the references you'll work from."
+      },
+      {
+       "id": "c3",
+       "kind": "photo",
+       "title": "Thumbnail sketches (minimum 6)",
+       "min_photos": 6,
+       "prompt": "Draw at least 6 thumbnail sketches and add photos of them."
+      },
+      {
+       "id": "c4",
+       "kind": "text",
+       "title": "Artistic influence analysis",
+       "prompt": "Identify specific visual qualities from the artist that inspire you. For each one: 1. describe how the artist uses it, and 2. explain how you might adapt it into your own work.",
+       "tips": [
+        "Examples: colour palette, composition, mark-making, symbolism, distortion, realism, layering, texture, use of positive and negative space"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "Part 4: Final artwork",
+     "goal": "Create an original artwork. It should not copy the artist's imagery, composition or subject matter. Transform and reinterpret their ideas through your own experiences and perspectives.",
+     "steps": [
+      {
+       "id": "d1",
+       "kind": "piece",
+       "title": "The final artwork",
+       "prompt": "Add the artwork as a piece in Pieces so it counts toward your 29 and gets its final photo and details."
+      },
+      {
+       "id": "d2",
+       "kind": "checks",
+       "title": "Check the artwork against the brief",
+       "prompt": "The artwork:",
+       "list": [
+        "Demonstrates a clear personal connection to the chosen theme(s)",
+        "Shows evidence of research and artistic influence",
+        "Uses visual strategies inspired by the artist",
+        "Demonstrates strong technical skill and craftsmanship",
+        "Reflects your own artistic voice and decision-making"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "title": "Artist statement (250 to 500 words)",
+     "goal": "Submit an artist statement with the final artwork.",
+     "steps": [
+      {
+       "id": "e1",
+       "kind": "text",
+       "title": "Artist statement",
+       "words": [
+        250,
+        500
+       ],
+       "rows": 10,
+       "prompt": "Explain each of these.",
+       "list": [
+        "The artist you researched",
+        "The themes you identified",
+        "The theme(s) you selected for your artwork",
+        "Your personal connection to those themes",
+        "How the artist influenced your process",
+        "Specific Elements and Principles you intentionally used",
+        "How the final artwork reflects your own artistic voice"
+       ]
+      }
+     ]
+    }
+   ],
+   "levels": [
+    "Emerging",
+    "Developing",
+    "Proficient",
+    "Extending"
+   ],
+   "rubric": [
+    {
+     "id": "r1",
+     "name": "Research & Understanding",
+     "levels": [
+      "Limited understanding of artist and themes",
+      "Basic research and analysis",
+      "Thorough understanding and analysis",
+      "Insightful and sophisticated interpretation"
+     ]
+    },
+    {
+     "id": "r2",
+     "name": "Theme Development",
+     "levels": [
+      "Weak personal connection",
+      "Some personal connection",
+      "Clear and meaningful connection",
+      "Deep, thoughtful, and highly personal exploration"
+     ]
+    },
+    {
+     "id": "r3",
+     "name": "Artistic Planning",
+     "levels": [
+      "Limited preparation",
+      "Basic planning and experimentation",
+      "Effective planning and idea development",
+      "Extensive experimentation and risk-taking"
+     ]
+    },
+    {
+     "id": "r4",
+     "name": "Use of Elements & Principles",
+     "levels": [
+      "Limited consideration",
+      "Some intentional use",
+      "Effective and purposeful use",
+      "Highly intentional and sophisticated use"
+     ]
+    },
+    {
+     "id": "r5",
+     "name": "Technical Skill & Craftsmanship",
+     "levels": [
+      "Inconsistent execution",
+      "Developing skills",
+      "Strong technical execution",
+      "Exceptional skill and attention to detail"
+     ]
+    },
+    {
+     "id": "r6",
+     "name": "Originality & Personal Voice",
+     "levels": [
+      "Relies heavily on artist examples",
+      "Some original ideas",
+      "Demonstrates clear artistic voice",
+      "Unique, distinctive, and compelling artistic voice"
+     ]
+    }
+   ]
+  }
+ ]
+}

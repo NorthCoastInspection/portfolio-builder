@@ -81,10 +81,10 @@ function renderSlice() {
   if (!box || !WS.length) return;
   box.replaceChildren();
   const w = open && WS.find((x) => x.id === open);
-  plan.hidden = !!w;
+  plan.hidden = !!w || (window.PBC && document.getElementById('projects-body') && document.getElementById('projects-body').dataset.open === '1');
   box.append(w ? sheet(w) : listCard());
 }
 (window.PB_RENDER = window.PB_RENDER || []).push(renderSlice);
 fetch('data/slice-worksheets.json').then((r) => r.json()).then((j) => { WS = j.worksheets.sort((a, b) => a.order - b.order); renderSlice(); }).catch(() => {});
-window.PBS = {get WS() { return WS; }, rec, openSheet: (id) => { open = id; render(); }};
+window.PBS = {get WS() { return WS; }, rec, isOpen: () => !!open, openSheet: (id) => { open = id; render(); }};
 })();
